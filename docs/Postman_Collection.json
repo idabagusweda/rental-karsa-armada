@@ -1,0 +1,1270 @@
+{
+  "info": {
+    "name": "Vehicle Rental API - Complete Collection",
+    "description": "Seluruh endpoint /api pada Rental Karsa. Set variabel base_url ke http://localhost:8000/api dan token setelah login.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST auth/google/exchange",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/google/exchange",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "google",
+                "exchange"
+              ]
+            },
+            "description": "Tukar authorization code Google menjadi token aplikasi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"google-authorization-code\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST auth/login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Login email/password dan menerbitkan Bearer token.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"budi@gmail.com\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST auth/logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Cabut token yang sedang dipakai."
+          }
+        },
+        {
+          "name": "GET auth/me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Profil pengguna yang sedang login."
+          }
+        },
+        {
+          "name": "POST auth/register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Daftar pelanggan baru dan menerbitkan Bearer token.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"email\": \"budi@example.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\",\n  \"phone\": \"08123456789\",\n  \"id_card_number\": \"1234567890123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public",
+      "item": [
+        {
+          "name": "GET addons",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/addons",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "addons"
+              ]
+            },
+            "description": "Daftar add-on aktif."
+          }
+        },
+        {
+          "name": "GET categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "description": "Daftar kategori."
+          }
+        },
+        {
+          "name": "GET vehicles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vehicles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicles"
+              ]
+            },
+            "description": "Daftar armada. Filter: category_id, min_rating, search."
+          }
+        },
+        {
+          "name": "GET vehicles/{vehicle}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vehicles/{vehicle}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicles",
+                "{vehicle}"
+              ]
+            },
+            "description": "Detail armada beserta ulasan."
+          }
+        },
+        {
+          "name": "GET vehicles/{vehicle}/booked-dates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vehicles/{vehicle}/booked-dates",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicles",
+                "{vehicle}",
+                "booked-dates"
+              ]
+            },
+            "description": "Tanggal yang sudah dibooking untuk armada."
+          }
+        },
+        {
+          "name": "GET reviews",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reviews",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reviews"
+              ]
+            },
+            "description": "Daftar ulasan publik."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer",
+      "item": [
+        {
+          "name": "GET notifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "Daftar notifikasi pengguna."
+          }
+        },
+        {
+          "name": "DELETE notifications",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "Daftar notifikasi pengguna."
+          }
+        },
+        {
+          "name": "PATCH notifications/read-all",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications/read-all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications",
+                "read-all"
+              ]
+            },
+            "description": "Tandai semua notifikasi sudah dibaca."
+          }
+        },
+        {
+          "name": "GET notifications/unread-count",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications/unread-count",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications",
+                "unread-count"
+              ]
+            },
+            "description": "Jumlah notifikasi belum dibaca."
+          }
+        },
+        {
+          "name": "GET notifications/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications/{id}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications",
+                "{id}"
+              ]
+            },
+            "description": "Detail atau hapus notifikasi."
+          }
+        },
+        {
+          "name": "DELETE notifications/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications/{id}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications",
+                "{id}"
+              ]
+            },
+            "description": "Detail atau hapus notifikasi."
+          }
+        },
+        {
+          "name": "PATCH notifications/{id}/read",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications/{id}/read",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications",
+                "{id}",
+                "read"
+              ]
+            },
+            "description": "Tandai satu notifikasi sudah dibaca."
+          }
+        },
+        {
+          "name": "POST payments",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/payments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments"
+              ]
+            },
+            "description": "Kirim pembayaran dp, settlement, atau fine. Wajib bukti kecuali cash.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "rental_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "payment_type",
+                  "value": "dp",
+                  "type": "text"
+                },
+                {
+                  "key": "payment_method",
+                  "value": "transfer",
+                  "type": "text"
+                },
+                {
+                  "key": "amount",
+                  "value": "450000",
+                  "type": "text"
+                },
+                {
+                  "key": "payment_proof",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET rentals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/rentals",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rentals"
+              ]
+            },
+            "description": "Riwayat sewa milik pelanggan."
+          }
+        },
+        {
+          "name": "POST rentals",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rentals",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rentals"
+              ]
+            },
+            "description": "Riwayat sewa milik pelanggan.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Sewa keluarga\",\n  \"items\": [\n    {\n      \"vehicle_id\": 1,\n      \"start_date\": \"2026-12-01\",\n      \"end_date\": \"2026-12-03\",\n      \"addons\": [\n        {\n          \"addon_id\": 1,\n          \"quantity\": 1\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST rentals/checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rentals/checkout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rentals",
+                "checkout"
+              ]
+            },
+            "description": "Buat invoice multi-item. Menerima addon_id+quantity atau addon_name+price; harga dari server.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Sewa keluarga\",\n  \"items\": [\n    {\n      \"vehicle_id\": 1,\n      \"start_date\": \"2026-12-01\",\n      \"end_date\": \"2026-12-03\",\n      \"addons\": [\n        {\n          \"addon_name\": \"Jasa Driver\",\n          \"price\": 150000\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET rentals/{rental}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/rentals/{rental}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rentals",
+                "{rental}"
+              ]
+            },
+            "description": "Detail invoice, status unit, dan pembayaran."
+          }
+        },
+        {
+          "name": "PUT rentals/{rental}/cancel",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/rentals/{rental}/cancel",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rentals",
+                "{rental}",
+                "cancel"
+              ]
+            },
+            "description": "Batalkan rental berstatus pending."
+          }
+        },
+        {
+          "name": "GET rentals/{rental}/invoice",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/rentals/{rental}/invoice",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rentals",
+                "{rental}",
+                "invoice"
+              ]
+            },
+            "description": "Unduh invoice PDF."
+          }
+        },
+        {
+          "name": "POST reviews",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reviews",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reviews"
+              ]
+            },
+            "description": "Daftar ulasan publik.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rental_item_id\": 1,\n  \"rating\": 5,\n  \"comment\": \"Mobil bersih dan nyaman.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "GET admin/addons",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/addons",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "addons"
+              ]
+            },
+            "description": "CRUD master add-on."
+          }
+        },
+        {
+          "name": "POST admin/addons",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/addons",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "addons"
+              ]
+            },
+            "description": "CRUD master add-on.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jasa Driver\",\n  \"description\": \"Pengemudi profesional\",\n  \"price\": 150000,\n  \"price_type\": \"per_day\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT admin/addons/{addon}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/addons/{addon}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "addons",
+                "{addon}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jasa Driver\",\n  \"description\": \"Pengemudi profesional\",\n  \"price\": 175000,\n  \"price_type\": \"per_day\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH admin/addons/{addon}",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/addons/{addon}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "addons",
+                "{addon}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jasa Driver\",\n  \"description\": \"Pengemudi profesional\",\n  \"price\": 175000,\n  \"price_type\": \"per_day\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Alias PATCH untuk update."
+          }
+        },
+        {
+          "name": "DELETE admin/addons/{addon}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/addons/{addon}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "addons",
+                "{addon}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PATCH admin/addons/{addon}/status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/addons/{addon}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "addons",
+                "{addon}",
+                "status"
+              ]
+            },
+            "description": "Aktifkan atau nonaktifkan add-on.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET admin/categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "categories"
+              ]
+            },
+            "description": "CRUD kategori."
+          }
+        },
+        {
+          "name": "POST admin/categories",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "categories"
+              ]
+            },
+            "description": "CRUD kategori.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"MPV\",\n  \"slug\": \"mpv\",\n  \"description\": \"Kendaraan keluarga\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT admin/categories/{category}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/categories/{category}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "categories",
+                "{category}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"MPV Premium\",\n  \"slug\": \"mpv-premium\",\n  \"description\": \"Kendaraan keluarga premium\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH admin/categories/{category}",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/categories/{category}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "categories",
+                "{category}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"MPV Premium\",\n  \"slug\": \"mpv-premium\",\n  \"description\": \"Kendaraan keluarga premium\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Alias PATCH untuk update."
+          }
+        },
+        {
+          "name": "DELETE admin/categories/{category}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/categories/{category}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "categories",
+                "{category}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET admin/payments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/payments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "payments"
+              ]
+            },
+            "description": "Antrean pembayaran untuk verifikasi."
+          }
+        },
+        {
+          "name": "PUT admin/payments/{payment}/reject",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/payments/{payment}/reject",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "payments",
+                "{payment}",
+                "reject"
+              ]
+            },
+            "description": "Tolak pembayaran dengan alasan wajib.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rejection_reason\": \"Bukti transfer tidak terbaca.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT admin/payments/{payment}/verify",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/payments/{payment}/verify",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "payments",
+                "{payment}",
+                "verify"
+              ]
+            },
+            "description": "Verifikasi pembayaran. DP mengubah rental menjadi approved."
+          }
+        },
+        {
+          "name": "GET admin/rentals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/rentals",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "rentals"
+              ]
+            },
+            "description": "Daftar seluruh rental."
+          }
+        },
+        {
+          "name": "GET admin/rentals/{rental}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/rentals/{rental}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "rentals",
+                "{rental}"
+              ]
+            },
+            "description": "Detail rental untuk admin."
+          }
+        },
+        {
+          "name": "PUT admin/rentals/{rental}/handover",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/rentals/{rental}/handover",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "rentals",
+                "{rental}",
+                "handover"
+              ]
+            },
+            "description": "Serah terima unit: rental dan item menjadi active."
+          }
+        },
+        {
+          "name": "GET admin/returns",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/returns",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "returns"
+              ]
+            },
+            "description": "Rekap pengembalian dan denda."
+          }
+        },
+        {
+          "name": "POST admin/returns",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/returns",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "returns"
+              ]
+            },
+            "description": "Rekap pengembalian dan denda.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rental_item_id\": 1,\n  \"return_date\": \"2026-12-03\",\n  \"damage_notes\": \"Lecet bumper belakang\",\n  \"damage_fine\": 150000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST admin/vehicles",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/vehicles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "vehicles"
+              ]
+            },
+            "description": "Tambah armada (multipart, field image opsional).",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "category_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "name",
+                  "value": "Toyota Avanza",
+                  "type": "text"
+                },
+                {
+                  "key": "license_plate",
+                  "value": "DK 1234 XY",
+                  "type": "text"
+                },
+                {
+                  "key": "daily_rate",
+                  "value": "350000",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "available",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST admin/vehicles/{vehicle}",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/vehicles/{vehicle}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "vehicles",
+                "{vehicle}"
+              ]
+            },
+            "description": "Ubah armada; POST dipakai untuk multipart.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Toyota Avanza Facelift",
+                  "type": "text"
+                },
+                {
+                  "key": "daily_rate",
+                  "value": "375000",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "available",
+                  "type": "text"
+                },
+                {
+                  "key": "_method",
+                  "value": "PUT",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT admin/vehicles/{vehicle}",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/vehicles/{vehicle}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "vehicles",
+                "{vehicle}"
+              ]
+            },
+            "description": "Ubah armada; POST dipakai untuk multipart.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Toyota Avanza Facelift",
+                  "type": "text"
+                },
+                {
+                  "key": "daily_rate",
+                  "value": "375000",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "maintenance",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE admin/vehicles/{vehicle}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/vehicles/{vehicle}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "vehicles",
+                "{vehicle}"
+              ]
+            },
+            "description": "Ubah armada; POST dipakai untuk multipart."
+          }
+        }
+      ]
+    }
+  ]
+}

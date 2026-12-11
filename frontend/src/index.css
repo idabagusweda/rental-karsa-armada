@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  /* token lama yang masih dipakai sisi pelanggan (jangan diubah) */
+  --color-brand-dark: #111315;
+
+  /* ---- Design token terpusat (dipakai komponen ui/) ---- */
+  /* Permukaan: latar, kartu, kartu terangkat, garis batas.
+     Diselaraskan dengan sisi pelanggan: hitam pekat, kartu abu
+     sangat gelap, garis tipis zinc, radius besar. */
+  --color-bg: #000000;
+  --color-card: #121214;
+  --color-raised: #1C1C20;
+  --color-line: #27272A;
+  --color-line-strong: #3F3F46;
+
+  /* Teks */
+  --color-ink: #FAFAFA;
+  --color-ink-secondary: #D4D4D8;
+  --color-ink-muted: #A1A1AA;
+
+  /* Aksen utama: putih, sama dengan tombol utama sisi pelanggan */
+  --color-accent: #FFFFFF;
+  --color-accent-hover: #E4E4E7;
+  --color-accent-soft: #1C1C20;
+
+  /* Semantik: status saja, tidak untuk dekorasi */
+  --color-success: #4ADE80;
+  --color-success-soft: #10251A;
+  --color-warning: #F5C451;
+  --color-warning-soft: #2A2110;
+  --color-danger: #FF7A85;
+  --color-danger-soft: #2C1418;
+  /* Biru khusus badge informasi "Disetujui" */
+  --color-info: #93C5FD;
+  --color-info-soft: #14233A;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Tinggi navbar dipakai ringkasan sticky dan offset scroll halaman pelanggan. */
+:root {
+  --navbar-height: 4.8125rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --navbar-height: 5.5625rem;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --navbar-height: 6.0625rem;
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+body {
+  @apply bg-bg text-ink font-sans antialiased overflow-x-clip selection:bg-accent selection:text-black;
+}
+
+*:focus-visible {
+  @apply outline-2 outline-offset-2 outline-accent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom styling for range input track */
+input[type=range]::-webkit-slider-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  -webkit-appearance: none;
+  box-shadow: 0 2px 6px rgba(255, 255, 255, 0.4);
+}
+
+@keyframes badge-bounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.animate-badge-bounce {
+  animation: badge-bounce 400ms ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 150ms ease-out;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) { 
+  html { scroll-behavior: smooth; } 
+}
+
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
