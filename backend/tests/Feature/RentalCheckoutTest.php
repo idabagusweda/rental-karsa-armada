@@ -40,8 +40,8 @@ class RentalCheckoutTest extends TestCase
             'items' => [
                 [
                     'vehicle_id' => $firstVehicle->id,
-                    'start_date' => '2026-11-10',
-                    'end_date' => '2026-11-12',
+                    'start_date' => $this->date(10),
+                    'end_date' => $this->date(12),
                     'addons' => [[
                         'addon_id' => $driver->id,
                         'quantity' => 1,
@@ -50,8 +50,8 @@ class RentalCheckoutTest extends TestCase
                 ],
                 [
                     'vehicle_id' => $secondVehicle->id,
-                    'start_date' => '2026-11-20',
-                    'end_date' => '2026-11-20',
+                    'start_date' => $this->date(20),
+                    'end_date' => $this->date(20),
                     'addons' => [[
                         'addon_id' => $insurance->id,
                         'quantity' => 1,
@@ -108,8 +108,8 @@ class RentalCheckoutTest extends TestCase
         $this->postJson('/api/rentals/checkout', [
             'items' => [[
                 'vehicle_id' => $vehicle->id,
-                'start_date' => '2026-11-10',
-                'end_date' => '2026-11-11',
+                'start_date' => $this->date(10),
+                'end_date' => $this->date(11),
                 'addons' => [[
                     'addon_name' => 'Jasa Driver',
                     'price' => 1,
@@ -133,8 +133,8 @@ class RentalCheckoutTest extends TestCase
         $this->postJson('/api/rentals/checkout', [
             'items' => [[
                 'vehicle_id' => $vehicle->id,
-                'start_date' => '2026-11-10',
-                'end_date' => '2026-11-11',
+                'start_date' => $this->date(10),
+                'end_date' => $this->date(11),
                 'addons' => [['addon_name' => 'Add-on Tidak Ada', 'price' => 1000]],
             ]],
         ])->assertUnprocessable();
@@ -157,8 +157,8 @@ class RentalCheckoutTest extends TestCase
         $this->postJson('/api/rentals/checkout', [
             'items' => [[
                 'vehicle_id' => $vehicle->id,
-                'start_date' => '2026-11-10',
-                'end_date' => '2026-11-11',
+                'start_date' => $this->date(10),
+                'end_date' => $this->date(11),
                 'addons' => [
                     ['addon_name' => 'Jasa Driver', 'quantity' => 1],
                     ['addon_name' => 'jasa driver', 'quantity' => 2],
@@ -183,8 +183,8 @@ class RentalCheckoutTest extends TestCase
         $this->postJson('/api/rentals/checkout', [
             'items' => [[
                 'vehicle_id' => $vehicle->id,
-                'start_date' => '2026-11-10',
-                'end_date' => '2026-11-11',
+                'start_date' => $this->date(10),
+                'end_date' => $this->date(11),
                 'addons' => [
                     ['addon_id' => $driver->id, 'quantity' => 1],
                     ['addon_name' => 'Jasa Driver', 'quantity' => 1],
@@ -204,8 +204,8 @@ class RentalCheckoutTest extends TestCase
         $this->postJson('/api/rentals', [
             'items' => [[
                 'vehicle_id' => $vehicle->id,
-                'start_date' => '2026-11-10',
-                'end_date' => '2026-11-10',
+                'start_date' => $this->date(10),
+                'end_date' => $this->date(10),
             ]],
         ])->assertCreated()
             ->assertJsonPath('rental.items.0.total_days', 1)
@@ -233,8 +233,8 @@ class RentalCheckoutTest extends TestCase
         $this->postJson('/api/rentals/checkout', [
             'items' => [[
                 'vehicle_id' => $vehicle->id,
-                'start_date' => '2026-11-10',
-                'end_date' => '2026-11-12',
+                'start_date' => $this->date(10),
+                'end_date' => $this->date(12),
                 'addons' => [
                     ['addon_id' => $childSeat->id, 'quantity' => 2],
                     ['addon_id' => $delivery->id, 'quantity' => 1],
@@ -262,8 +262,8 @@ class RentalCheckoutTest extends TestCase
         $this->postJson('/api/rentals/checkout', [
             'items' => [[
                 'vehicle_id' => $vehicle->id,
-                'start_date' => '2026-11-10',
-                'end_date' => '2026-11-11',
+                'start_date' => $this->date(10),
+                'end_date' => $this->date(11),
                 'addons' => [['addon_id' => $addon->id, 'quantity' => 1]],
             ]],
         ])->assertUnprocessable();
@@ -280,8 +280,8 @@ class RentalCheckoutTest extends TestCase
         $this->postJson('/api/rentals/checkout', [
             'items' => [[
                 'vehicle_id' => $vehicle->id,
-                'start_date' => '2026-11-10',
-                'end_date' => '2026-11-10',
+                'start_date' => $this->date(10),
+                'end_date' => $this->date(10),
             ]],
         ])->assertCreated()
             ->assertJsonPath('rental.items.0.total_days', 1)
@@ -291,31 +291,31 @@ class RentalCheckoutTest extends TestCase
 
     public function test_checkout_rejects_a_date_range_contained_by_an_existing_booking(): void
     {
-        $this->assertOverlappingCheckoutIsRejected('2026-11-11', '2026-11-11');
+        $this->assertOverlappingCheckoutIsRejected($this->date(11), $this->date(11));
     }
 
     public function test_checkout_rejects_a_date_range_that_covers_an_existing_booking(): void
     {
-        $this->assertOverlappingCheckoutIsRejected('2026-11-09', '2026-11-13');
+        $this->assertOverlappingCheckoutIsRejected($this->date(9), $this->date(13));
     }
 
     public function test_checkout_rejects_a_date_range_that_touches_an_existing_booking_edge(): void
     {
-        $this->assertOverlappingCheckoutIsRejected('2026-11-12', '2026-11-14');
+        $this->assertOverlappingCheckoutIsRejected($this->date(12), $this->date(14));
     }
 
     public function test_checkout_allows_a_date_range_after_an_existing_booking(): void
     {
         $user = User::factory()->create();
         $vehicle = $this->createVehicle();
-        $this->createBookedItem($vehicle, '2026-11-10', '2026-11-12');
+        $this->createBookedItem($vehicle, $this->date(10), $this->date(12));
         Sanctum::actingAs($user);
 
         $this->postJson('/api/rentals/checkout', [
             'items' => [[
                 'vehicle_id' => $vehicle->id,
-                'start_date' => '2026-11-13',
-                'end_date' => '2026-11-15',
+                'start_date' => $this->date(13),
+                'end_date' => $this->date(15),
             ]],
         ])->assertCreated();
     }
@@ -330,13 +330,13 @@ class RentalCheckoutTest extends TestCase
             'items' => [
                 [
                     'vehicle_id' => $vehicle->id,
-                    'start_date' => '2026-11-10',
-                    'end_date' => '2026-11-11',
+                    'start_date' => $this->date(10),
+                    'end_date' => $this->date(11),
                 ],
                 [
                     'vehicle_id' => $vehicle->id,
-                    'start_date' => '2026-11-15',
-                    'end_date' => '2026-11-16',
+                    'start_date' => $this->date(15),
+                    'end_date' => $this->date(16),
                 ],
             ],
         ])->assertUnprocessable()
@@ -348,7 +348,7 @@ class RentalCheckoutTest extends TestCase
         $user = User::factory()->create();
         $availableVehicle = $this->createVehicle();
         $bookedVehicle = $this->createVehicle();
-        $this->createBookedItem($bookedVehicle, '2026-11-10', '2026-11-12');
+        $this->createBookedItem($bookedVehicle, $this->date(10), $this->date(12));
         $rentalCountBefore = Rental::count();
         Sanctum::actingAs($user);
 
@@ -356,13 +356,13 @@ class RentalCheckoutTest extends TestCase
             'items' => [
                 [
                     'vehicle_id' => $availableVehicle->id,
-                    'start_date' => '2026-11-20',
-                    'end_date' => '2026-11-21',
+                    'start_date' => $this->date(20),
+                    'end_date' => $this->date(21),
                 ],
                 [
                     'vehicle_id' => $bookedVehicle->id,
-                    'start_date' => '2026-11-11',
-                    'end_date' => '2026-11-12',
+                    'start_date' => $this->date(11),
+                    'end_date' => $this->date(12),
                 ],
             ],
         ])->assertUnprocessable();
@@ -370,7 +370,7 @@ class RentalCheckoutTest extends TestCase
         $this->assertSame($rentalCountBefore, Rental::count());
         $this->assertDatabaseMissing('rental_items', [
             'vehicle_id' => $availableVehicle->id,
-            'start_date' => '2026-11-20',
+            'start_date' => $this->date(20),
         ]);
     }
 
@@ -378,7 +378,7 @@ class RentalCheckoutTest extends TestCase
     {
         $user = User::factory()->create();
         $vehicle = $this->createVehicle();
-        $this->createBookedItem($vehicle, '2026-11-10', '2026-11-12');
+        $this->createBookedItem($vehicle, $this->date(10), $this->date(12));
         Sanctum::actingAs($user);
 
         $this->postJson('/api/rentals/checkout', [
@@ -389,6 +389,15 @@ class RentalCheckoutTest extends TestCase
             ]],
         ])->assertUnprocessable()
             ->assertJsonValidationErrors('items');
+    }
+
+    /**
+     * Fixed calendar dates in the past would now fail the "not in the past"
+     * rule, so every fixture is expressed relative to today.
+     */
+    private function date(int $offsetDays): string
+    {
+        return now()->addDays($offsetDays)->toDateString();
     }
 
     private function createVehicle(int $dailyRate = 100000): Vehicle

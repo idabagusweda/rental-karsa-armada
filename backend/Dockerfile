@@ -24,12 +24,27 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 # Set working directory
 WORKDIR /var/www/html
 
+# Create an unprivileged runtime user. Containers run as this user so an
+# exploited process cannot write outside the application directory.
+RUN addgroup -g 1000 -S app \
+    && adduser -u 1000 -S app -G app
+
 # Copy entrypoint script
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
-# Expose Laravel development server port
+# Ensure writable paths exist and belong to the runtime user before the bind
+# mount from the host is applied.
+RUN mkdir -p storage/framework/{cache,sessions,views} storage/logs bootstrap/cache \
+    && chown -R app:app storage bootstrap/cache
+
+# Do not advertise the PHP version in responses.
+COPY php.ini /usr/local/etc/php/conf.d/zz-hardening.ini
+
 EXPOSE 8000
+
+# Run as the unprivileged user for both the entrypoint and the app server.
+USER app
 
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 

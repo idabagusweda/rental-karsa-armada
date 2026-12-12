@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   CalendarDays,
   CheckCircle2,
@@ -20,6 +20,7 @@ import {
   todayISO,
 } from '../utils/dates';
 import { createReview } from '../api/vehicleService';
+import { openProofInNewTab } from '../utils/proof';
 import { DP_RATE } from '../data/addons';
 import VehicleImage from '../components/VehicleImage';
 import { useToast } from '../context/ToastContext';
@@ -745,21 +746,15 @@ function PaymentHistory({ rental }) {
                     )}
                 </div>
 
-                {payment.proof_url && (
+                {payment.has_proof && (
                   <Button
-                    asChild
                     variant="ghost"
                     size="sm"
                     className="self-start px-2 text-ink-secondary"
+                    onClick={() => openProofInNewTab(payment.id).catch(() => {})}
                   >
-                    <a
-                      href={payment.proof_url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <Eye className="h-3.5 w-3.5" />
-                      Lihat bukti transfer
-                    </a>
+                    <Eye className="h-3.5 w-3.5" />
+                    Lihat bukti transfer
                   </Button>
                 )}
               </div>
@@ -835,13 +830,19 @@ function RentalCard({
   onOpenPayment,
   onOpenReview,
   onRequestCancel,
+  highlighted = false,
 }) {
   const totals = getRentalTotals(rental);
   const statusMessage = getStatusMessage(rental, totals);
   const action = getPrimaryAction(rental, totals);
 
   return (
-    <Card className="overflow-hidden p-0">
+    <Card
+      id={`rental-${rental.id}`}
+      className={`scroll-mt-24 overflow-hidden p-0 transition-shadow ${
+        highlighted ? 'ring-2 ring-white/70' : ''
+      }`}
+    >
       <div className="space-y-5 p-5 sm:p-6 md:p-7">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
@@ -985,6 +986,9 @@ function OrderHistorySkeleton() {
 
 export default function OrderHistory() {
   const toast = useToast();
+  const [searchParams] = useSearchParams();
+  // Deep link from in-app notifications: /rentals?rental=123
+  const focusedRentalId = searchParams.get('rental');
   const [rentals, setRentals] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -1010,7 +1014,9 @@ export default function OrderHistory() {
     }
 
     try {
-      const response = await client.get('/api/rentals');
+      const response = await client.get('/api/rentals', {
+        params: { per_page: 50 },
+      });
       const data = response.data?.data || response.data;
       setRentals(Array.isArray(data) ? data : []);
       setError('');
@@ -1024,6 +1030,16 @@ export default function OrderHistory() {
   useEffect(() => {
     fetchRentals();
   }, [fetchRentals]);
+
+  // When arriving from a notification, reveal that rental even if it is
+  // hidden behind the active status filter, then scroll it into view.
+  useEffect(() => {
+    if (!focusedRentalId || loading) return;
+    const target = document.getElementById(`rental-${focusedRentalId}`);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [focusedRentalId, loading, rentals]);
 
   useEffect(() => {
     const handleFocus = () => fetchRentals({ silent: true });
@@ -1073,6 +1089,23 @@ export default function OrderHistory() {
       return sortBy === 'newest' ? dateB - dateA : dateA - dateB;
     });
   }, [rentals, activeFilter, searchQuery, sortBy]);
+
+  // A notification may deep-link to a rental that the current status filter
+  // would hide, so append it (once) and keep the filter applied to the rest.
+  const visibleRentals = useMemo(() => {
+    if (!focusedRentalId) return processedRentals;
+
+    const alreadyVisible = processedRentals.some(
+      (rental) => String(rental.id) === String(focusedRentalId),
+    );
+    if (alreadyVisible) return processedRentals;
+
+    const focused = rentals.find(
+      (rental) => String(rental.id) === String(focusedRentalId),
+    );
+
+    return focused ? [focused, ...processedRentals] : processedRentals;
+  }, [processedRentals, rentals, focusedRentalId]);
 
   const handlePaymentSuccess = async (title) => {
     toast.success(`${title} berhasil dikirim dan menunggu verifikasi.`);
@@ -1330,14 +1363,15 @@ export default function OrderHistory() {
             </div>
           </div>
 
-          {processedRentals.length === 0 ? (
+          {visibleRentals.length === 0 ? (
             <div className="mt-5">{renderEmptyState()}</div>
           ) : (
             <div className="mt-5 space-y-5">
-              {processedRentals.map((rental) => (
+              {visibleRentals.map((rental) => (
                 <RentalCard
                   key={rental.id}
                   rental={rental}
+                  highlighted={String(rental.id) === focusedRentalId}
                   onDownloadInvoice={handleDownloadInvoice}
                   invoiceDownloading={invoiceDownloadingId === rental.id}
                   onOpenPayment={(target, type, amount) =>

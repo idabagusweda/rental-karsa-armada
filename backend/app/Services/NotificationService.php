@@ -51,7 +51,7 @@ class NotificationService
             category: 'transaction',
             title: 'Rental Berhasil Dibuat',
             message: 'Pesanan rental kamu berhasil dibuat. Silakan lanjutkan ke pembayaran.',
-            actionUrl: '/rentals/'.$rental->id,
+            actionUrl: '/rentals?rental='.$rental->id,
             metadata: $this->rentalMetadata($rental),
         );
     }
@@ -68,7 +68,7 @@ class NotificationService
             message: $isFine
                 ? 'Data pembayaran denda kamu berhasil dikirim dan sedang menunggu verifikasi.'
                 : 'Data pembayaran kamu berhasil dikirim dan sedang menunggu verifikasi.',
-            actionUrl: '/rentals/'.$payment->rental_id,
+            actionUrl: '/rentals?rental='.$payment->rental_id,
             metadata: $this->paymentMetadata($payment),
         );
 
@@ -106,7 +106,7 @@ class NotificationService
                 ? ($isFine ? 'Pembayaran Denda Diverifikasi' : 'Pembayaran Diverifikasi')
                 : ($isFine ? 'Pembayaran Denda Ditolak' : 'Pembayaran Ditolak'),
             message: $message,
-            actionUrl: '/rentals/'.$payment->rental_id,
+            actionUrl: '/rentals?rental='.$payment->rental_id,
             metadata: $metadata,
         );
 
@@ -122,7 +122,7 @@ class NotificationService
             category: 'transaction',
             title: 'Kendaraan Telah Diserahkan',
             message: 'Kendaraan rental kamu telah diserahkan. Selamat berkendara.',
-            actionUrl: '/rentals/'.$rental->id,
+            actionUrl: '/rentals?rental='.$rental->id,
             metadata: $this->rentalMetadata($rental),
         );
     }
@@ -142,7 +142,7 @@ class NotificationService
             category: 'return',
             title: $hasFine ? 'Pengembalian Diproses dengan Denda' : 'Pengembalian Kendaraan Diproses',
             message: $message,
-            actionUrl: '/rentals/'.$rental->id,
+            actionUrl: '/rentals?rental='.$rental->id,
             metadata: [
                 'rental_id' => $rental->id,
                 'return_id' => $return->id,
@@ -159,7 +159,7 @@ class NotificationService
             category: 'account',
             title: 'Selamat Datang di Rental Karsa',
             message: 'Akun kamu berhasil dibuat dan siap digunakan untuk melakukan rental.',
-            actionUrl: '/profile',
+            actionUrl: '/rentals',
         );
     }
 

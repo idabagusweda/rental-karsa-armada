@@ -1,27 +1,20 @@
 import axios from 'axios';
 
-// Poin 9: Validasi VITE_API_URL wajib untuk production
+// VITE_API_URL is mandatory: without it every request would hit the SPA's own
+// origin. Fail loudly at startup rather than silently breaking integration.
 const apiUrl = import.meta.env.VITE_API_URL;
 
 if (!apiUrl) {
-  console.error(
-    '❌ VITE_API_URL tidak dikonfigurasi!\n\n' +
-    'Aplikasi tidak dapat berjalan tanpa VITE_API_URL.\n' +
-    'Untuk development: set VITE_API_URL=http://localhost:8000 di .env\n' +
-    'Untuk production: set VITE_API_URL di environment variables deployment.\n\n' +
-    'Lihat frontend/.env.example untuk contoh.'
-  );
-  
-  // Throw error untuk mencegah app load dengan config salah
   throw new Error(
-    'VITE_API_URL tidak dikonfigurasi. ' +
-    'Set environment variable VITE_API_URL sebelum build/deploy. ' +
-    'Lihat .env.example untuk contoh.'
+    'VITE_API_URL tidak dikonfigurasi. Set environment variable VITE_API_URL ' +
+    'sebelum build/deploy. Lihat frontend/.env.example untuk contoh.'
   );
 }
 
 const client = axios.create({
   baseURL: apiUrl,
+  // A hung API must not leave the UI spinning forever.
+  timeout: 20000,
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',

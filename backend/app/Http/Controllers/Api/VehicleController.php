@@ -16,6 +16,12 @@ class VehicleController extends Controller
         $vehicles = Vehicle::query()
             ->with('category')
             ->withAvg('reviews', 'rating')
+            // Vehicles under maintenance are not rentable; keep them out of
+            // the public catalogue entirely rather than relying on the client
+            // to filter them.
+            ->when(! $request->boolean('include_maintenance'), function ($query) {
+                $query->where('status', '!=', 'maintenance');
+            })
             ->when($request->filled('category_id'), function ($query) use ($request) {
                 $query->where('category_id', $request->integer('category_id'));
             })

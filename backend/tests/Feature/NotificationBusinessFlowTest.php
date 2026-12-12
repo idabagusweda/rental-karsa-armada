@@ -41,8 +41,8 @@ class NotificationBusinessFlowTest extends TestCase
             ->postJson('/api/rentals/checkout', [
                 'items' => [[
                     'vehicle_id' => $vehicle->id,
-                    'start_date' => '2026-11-10',
-                    'end_date' => '2026-11-11',
+                    'start_date' => now()->addDays(10)->toDateString(),
+                    'end_date' => now()->addDays(11)->toDateString(),
                 ]],
             ])
             ->assertCreated();
@@ -117,6 +117,15 @@ class NotificationBusinessFlowTest extends TestCase
         $admin = User::factory()->create(['role' => 'admin']);
         $customer = User::factory()->create();
         $rental = $this->createRental($customer, 'approved');
+
+        // Handover is only allowed once the rental is paid in full.
+        Payment::create([
+            'rental_id' => $rental->id,
+            'payment_type' => 'dp',
+            'payment_method' => 'cash',
+            'amount' => 100000,
+            'status' => 'verified',
+        ]);
 
         $this->actingAs($admin, 'sanctum')
             ->putJson("/api/admin/rentals/{$rental->id}/handover")

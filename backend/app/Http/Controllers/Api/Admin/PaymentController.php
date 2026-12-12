@@ -18,12 +18,15 @@ class PaymentController extends Controller
         private NotificationService $notificationService,
     ) {}
 
-    public function index(): AnonymousResourceCollection
+    public function index(Request $request): AnonymousResourceCollection
     {
+        $perPage = (int) min(100, max(1, $request->integer('per_page', 25)));
+
         $payments = Payment::query()
             ->with(['rental.user', 'verifier'])
             ->latest()
-            ->get();
+            ->paginate($perPage)
+            ->withQueryString();
 
         return PaymentResource::collection($payments);
     }

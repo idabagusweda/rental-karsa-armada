@@ -14,8 +14,6 @@ use Carbon\Carbon;
  */
 class InvoiceData
 {
-    private const TIMEZONE = 'Asia/Makassar';
-
     private const ISSUER = [
         'name' => 'Rental Karsa Indonesia',
         'address' => 'Denpasar, Bali, Indonesia',
@@ -122,7 +120,7 @@ class InvoiceData
             default => $outstanding > 0 ? 'Belum lunas' : 'Lunas',
         };
 
-        $printedAt = Carbon::now(self::TIMEZONE)->locale('id');
+        $printedAt = Carbon::now(config('app.timezone'))->locale('id');
 
         return [
             'issuer' => self::ISSUER,
@@ -179,7 +177,7 @@ class InvoiceData
         }
 
         return Carbon::parse($value)
-            ->setTimezone(self::TIMEZONE)
+            ->setTimezone(config('app.timezone'))
             ->locale('id')
             ->translatedFormat('d M Y');
     }

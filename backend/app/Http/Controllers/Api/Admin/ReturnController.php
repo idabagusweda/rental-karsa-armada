@@ -9,6 +9,7 @@ use App\Models\ReturnModel;
 use App\Services\NotificationService;
 use App\Services\ReturnService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class ReturnController extends Controller
@@ -34,15 +35,18 @@ class ReturnController extends Controller
         ], 201);
     }
 
-    public function index(): AnonymousResourceCollection
+    public function index(Request $request): AnonymousResourceCollection
     {
+        $perPage = (int) min(100, max(1, $request->integer('per_page', 25)));
+
         $returns = ReturnModel::query()
             ->with([
                 'rentalItem.rental.user',
                 'rentalItem.vehicle',
             ])
             ->latest()
-            ->get();
+            ->paginate($perPage)
+            ->withQueryString();
 
         return ReturnResource::collection($returns);
     }

@@ -4,22 +4,11 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Storage;
 
 class PaymentResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
-        $proofPath = $this->payment_proof;
-        // Jika path dari disk 'public' (mis. payment-proofs/xxx.png), generate URL absolut.
-        // Di Laravel dengan storage:link, URL-nya adalah /storage/{path} relatif ke APP_URL.
-        // Di Docker/backend, gunakan request() untuk dapat base URL yang benar.
-        $proofUrl = null;
-        if ($proofPath) {
-            // URL absolut ke file di public disk
-            $proofUrl = url('storage/' . $proofPath);
-        }
-
         return [
             'id' => $this->id,
             'rental_id' => $this->rental_id,
@@ -27,8 +16,11 @@ class PaymentResource extends JsonResource
             'payment_type' => $this->payment_type,
             'payment_method' => $this->payment_method,
             'amount' => $this->amount,
-            'payment_proof' => $proofPath,         // path relatif (raw DB)
-            'proof_url' => $proofUrl,              // URL absolut siap pakai frontend
+            // Path internal on the private disk. Never expose a directly
+            // fetchable URL: proof of payment is financial data and must be
+            // read through GET /api/payments/{id}/proof after authorisation.
+            'payment_proof' => $this->payment_proof,
+            'has_proof' => (bool) $this->payment_proof,
             'rejection_reason' => $this->rejection_reason,
             'status' => $this->status,
             'verified_by' => $this->verified_by,

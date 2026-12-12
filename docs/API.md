@@ -9,6 +9,11 @@ Koleksi Postman lengkap ada di `docs/Postman_Collection.json` (49 request, selur
 1. `POST /auth/register` atau `POST /auth/login` mengembalikan `token`.
 2. Simpan token, kirim pada setiap endpoint customer/admin.
 3. `POST /auth/logout` mencabut token aktif.
+4. `POST /auth/password/forgot` mengirim tautan reset ke email; `POST /auth/password/reset` menukar `token` + `email` + password baru. Keduanya menjawab identik untuk email yang tidak terdaftar, dan reset mencabut semua token lama.
+
+Rate limit: login 5/menit per email+IP (20/menit per IP), register 5/menit per IP, forgot/reset 3/menit per email+IP, kirim pembayaran 10/menit, kirim ulasan 5/menit. Melebihi batas mengembalikan `429`.
+
+Token API kedaluwarsa setelah `SANCTUM_EXPIRATION_MINUTES` (default 43200 = 30 hari pada `.env.example`), dan satu akun boleh punya beberapa token (multi-device); logout hanya mencabut token yang dipakai.
 
 ## Konvensi respons
 
@@ -44,7 +49,10 @@ Dua bentuk add-on diterima: `addon_name` + `price` (format README) atau `addon_i
 `POST /payments` menerima `payment_type` `dp`, `settlement`, atau `fine`; `payment_method` `transfer`, `qris`, atau `cash`. Bukti wajib kecuali `cash`.
 
 - DP minimal 30% dari grand total.
-- `settlement` hanya boleh setelah DP terverifikasi dan tidak melebihi sisa tagihan.
+- `settlement` hanya boleh setelah DP terverifikasi dan **harus tepat** sebesar sisa tagihan pokok (DP + pelunasan = grand total). Pelunasan parsial ditolak.
+- Handover kendaraan hanya diizinkan setelah seluruh tagihan pokok (DP + pelunasan) terverifikasi.
+- Bukti pembayaran disimpan di disk privat. Akses lewat `GET /payments/{id}/proof` (pemilik rental atau admin). Respons `PaymentResource` tidak lagi memuat `proof_url`; gunakan `has_proof` lalu ambil berkas via endpoint tersebut.
+- DP yang ditolak tidak membatalkan rental; pelanggan dapat mengunggah ulang bukti pada rental yang sama.
 - `fine` hanya boleh bila rental punya denda dan tidak melebihi sisa denda.
 - Verifikasi DP mengubah status rental menjadi `approved`. Verifikasi `settlement` dan `fine` hanya mengubah status pembayaran; status rental tetap sampai handover.
 - Denda dari pengembalian disimpan di `returns.fine_amount`, tidak membuat baris `payments` otomatis. Pelanggan membayar lewat `POST /payments` bertipe `fine` agar bukti dan metode tercatat.
@@ -81,4 +89,8 @@ Pemicu notifikasi in-app: rental dibuat (`transaction`), pembayaran diajukan/div
 
 ## Endpoint
 
-Daftar lengkap ada di Postman Collection dan `php artisan route:list`. Kelompok utama: `auth/*`, katalog publik (`vehicles`, `categories`, `addons`, `reviews`), transaksi customer (`rentals`, `payments`, `reviews`, `notifications`), dan admin (`admin/vehicles`, `admin/categories`, `admin/addons`, `admin/payments`, `admin/rentals`, `admin/returns`).
+Daftar lengkap ada di Postman Collection dan `php artisan route:list`. Kelompok utama: `auth/*` (termasuk `password/forgot`, `password/reset`), katalog publik (`vehicles`, `categories`, `addons`, `reviews`), transaksi customer (`rentals`, `payments`, `payments/{id}/proof`, `reviews`, `notifications`), dan admin (`admin/vehicles`, `admin/categories`, `admin/addons`, `admin/payments`, `admin/rentals`, `admin/returns`).
+
+Paginasi: `GET /rentals` (20/halaman), `GET /admin/payments` (25), `GET /admin/rentals` (25), `GET /admin/returns` (25). Semua menerima `per_page` (maksimum 50–100 sesuai endpoint).
+
+Katalog publik tidak lagi mengembalikan kendaraan berstatus `maintenance`; tanggal sewa lampau ditolak dengan galat validasi pada `items.*.start_date`. Notifikasi menyimpan `action_url` yang cocok dengan route SPA (`/rentals?rental={id}`).

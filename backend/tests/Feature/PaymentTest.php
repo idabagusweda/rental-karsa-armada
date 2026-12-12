@@ -24,7 +24,7 @@ class PaymentTest extends TestCase
         $rental = $this->createRental(User::factory()->create(), 100000);
         Sanctum::actingAs(User::factory()->create());
 
-        Storage::fake('public');
+        Storage::fake('local');
         $this->post('/api/payments', $this->paymentPayload($rental), [
             'Accept' => 'application/json',
         ])
@@ -40,7 +40,7 @@ class PaymentTest extends TestCase
         $rental = $this->createRental($user, 100000);
         Sanctum::actingAs($user);
 
-        Storage::fake('public');
+        Storage::fake('local');
         $this->post('/api/payments', $this->paymentPayload($rental, 100002), [
             'Accept' => 'application/json',
         ])
@@ -83,7 +83,7 @@ class PaymentTest extends TestCase
 
     public function test_dp_must_meet_minimum_and_cannot_be_submitted_twice_while_pending(): void
     {
-        Storage::fake('public');
+        Storage::fake('local');
         $user = User::factory()->create();
         $rental = $this->createRental($user, 100000);
         Sanctum::actingAs($user);
@@ -107,11 +107,11 @@ class PaymentTest extends TestCase
 
     public function test_settlement_requires_verified_dp_and_only_one_pending_settlement(): void
     {
-        Storage::fake('public');
+        Storage::fake('local');
         $user = User::factory()->create();
         $rental = $this->createRental($user, 100000);
         Sanctum::actingAs($user);
-        $settlementPayload = $this->paymentPayload($rental, 30000, 'settlement');
+        $settlementPayload = $this->paymentPayload($rental, 70000, 'settlement');
 
         $this->post('/api/payments', $settlementPayload, ['Accept' => 'application/json'])
             ->assertUnprocessable()
@@ -126,14 +126,35 @@ class PaymentTest extends TestCase
         $this->post('/api/payments', $settlementPayload, ['Accept' => 'application/json'])
             ->assertCreated();
 
+        // A second settlement is refused; with the first one pending the whole
+        // base bill is already covered, so the remaining-balance guard reports
+        // the amount before the duplicate-settlement guard runs.
         $this->post('/api/payments', $settlementPayload, ['Accept' => 'application/json'])
             ->assertUnprocessable()
-            ->assertJsonValidationErrors('payment_type');
+            ->assertJsonValidationErrors('amount');
+    }
+
+    public function test_settlement_must_equal_the_remaining_base_bill(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $rental = $this->createRental($user, 100000);
+        Sanctum::actingAs($user);
+
+        $dp = $this->createPendingPayment($rental);
+        $dp->update(['amount' => 30000, 'status' => 'verified']);
+
+        // 1 rupiah is no longer accepted as "settlement paid".
+        $this->post('/api/payments', $this->paymentPayload($rental, 1, 'settlement'), [
+            'Accept' => 'application/json',
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('amount');
     }
 
     public function test_fine_payment_cannot_exceed_remaining_fines_or_exist_without_a_fine(): void
     {
-        Storage::fake('public');
+        Storage::fake('local');
         $user = User::factory()->create();
         $rental = $this->createRental($user, 100000);
         Sanctum::actingAs($user);
@@ -212,32 +233,11 @@ class PaymentTest extends TestCase
         ]);
     }
 
-    public function test_rejecting_a_pending_payment_cancels_the_rental_and_releases_its_booking_dates(): void
+    public function test_rejecting_a_pending_payment_keeps_the_rental_pending_so_the_customer_can_retry(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $customer = User::factory()->create();
-        $otherCustomer = User::factory()->create();
-        $category = Category::create([
-            'name' => 'Category '.fake()->unique()->word(),
-            'slug' => fake()->unique()->slug(),
-        ]);
-        $vehicle = Vehicle::create([
-            'category_id' => $category->id,
-            'name' => 'Vehicle '.fake()->unique()->word(),
-            'license_plate' => 'DK '.fake()->unique()->numberBetween(1000, 9999).' TEST',
-            'daily_rate' => 100000,
-            'status' => 'available',
-        ]);
-        $rental = $this->createRental($customer, 200000);
-        RentalItem::create([
-            'rental_id' => $rental->id,
-            'vehicle_id' => $vehicle->id,
-            'start_date' => '2026-12-10',
-            'end_date' => '2026-12-12',
-            'total_days' => 2,
-            'subtotal' => 200000,
-            'status' => 'pending',
-        ]);
+        $rental = $this->createRental($customer, 100000);
         $payment = $this->createPendingPayment($rental);
 
         $this->actingAs($admin, 'sanctum')
@@ -251,18 +251,17 @@ class PaymentTest extends TestCase
             'status' => 'rejected',
             'rejection_reason' => 'Bukti pembayaran tidak valid.',
         ]);
+        // A rejected proof must not destroy the booking: the customer needs to
+        // be able to upload a corrected proof against the same rental.
         $this->assertDatabaseHas('rentals', [
             'id' => $rental->id,
-            'status' => 'cancelled',
+            'status' => 'pending',
         ]);
 
-        $this->actingAs($otherCustomer, 'sanctum')
-            ->postJson('/api/rentals/checkout', [
-                'items' => [[
-                    'vehicle_id' => $vehicle->id,
-                    'start_date' => '2026-12-10',
-                    'end_date' => '2026-12-12',
-                ]],
+        Storage::fake('local');
+        $this->actingAs($customer, 'sanctum')
+            ->post('/api/payments', $this->paymentPayload($rental, 50000, 'dp'), [
+                'Accept' => 'application/json',
             ])
             ->assertCreated();
     }

@@ -57,7 +57,11 @@ class RentalController extends Controller
         }
 
         return response()->json([
-            'rentals' => RentalResource::collection($query->latest()->get()),
+            'rentals' => RentalResource::collection(
+                $query->latest()->paginate(
+                    (int) min(100, max(1, $request->integer('per_page', 25)))
+                )
+            ),
         ]);
     }
 

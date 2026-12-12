@@ -251,55 +251,75 @@ class RentalService
 
     public function handover(User $admin, Rental $rental): Rental
     {
-    if ($admin->role !== 'admin') {
-        throw ValidationException::withMessages([
-            'authorization' => ['Hanya admin yang dapat melakukan handover.'],
-        ]);
-    }
-
-    return DB::transaction(function () use ($rental) {
-        $rental = Rental::query()
-            ->with('items.vehicle')
-            ->lockForUpdate()
-            ->findOrFail($rental->id);
-
-        if ($rental->status !== 'approved') {
+        if ($admin->role !== 'admin') {
             throw ValidationException::withMessages([
-                'rental' => ['Rental harus berstatus approved untuk dilakukan handover.'],
+                'authorization' => ['Hanya admin yang dapat melakukan handover.'],
             ]);
         }
 
-        foreach ($rental->items as $item) {
-            if ($item->status !== 'pending') {
+        return DB::transaction(function () use ($rental) {
+            $rental = Rental::query()
+                ->with(['items.vehicle', 'payments'])
+                ->lockForUpdate()
+                ->findOrFail($rental->id);
+
+            if ($rental->status !== 'approved') {
                 throw ValidationException::withMessages([
-                    'rental' => ['Semua item rental harus berstatus pending untuk dilakukan handover.'],
+                    'rental' => ['Rental harus berstatus approved untuk dilakukan handover.'],
                 ]);
             }
 
-            if ($item->vehicle->status !== 'available') {
+            // A vehicle may only leave the lot once the rental is paid in
+            // full. Without this check a customer could take a car after
+            // paying a 30% down payment and never settle the rest.
+            // Add-ons are part of grand_total, so verified dp + settlement
+            // must cover it before handover.
+            $paid = (float) $rental->payments
+                ->whereIn('payment_type', ['dp', 'settlement'])
+                ->where('status', 'verified')
+                ->sum('amount');
+            $outstanding = round((float) $rental->grand_total - $paid, 2);
+
+            if ($outstanding > 0.01) {
                 throw ValidationException::withMessages([
-                    'rental' => [
-                        "Kendaraan {$item->vehicle->name} tidak tersedia untuk handover.",
+                    'payment' => [
+                        'Sisa tagihan sebesar Rp '.number_format($outstanding, 0, ',', '.')
+                        .' harus dilunasi dan diverifikasi sebelum kendaraan diserahkan.',
                     ],
                 ]);
             }
-        }
 
-        $rental->update([
-            'status' => 'active',
-        ]);
+            foreach ($rental->items as $item) {
+                if ($item->status !== 'pending') {
+                    throw ValidationException::withMessages([
+                        'rental' => ['Semua item rental harus berstatus pending untuk dilakukan handover.'],
+                    ]);
+                }
 
-        foreach ($rental->items as $item) {
-            $item->update([
+                if ($item->vehicle->status !== 'available') {
+                    throw ValidationException::withMessages([
+                        'rental' => [
+                            "Kendaraan {$item->vehicle->name} tidak tersedia untuk handover.",
+                        ],
+                    ]);
+                }
+            }
+
+            $rental->update([
                 'status' => 'active',
             ]);
 
-            $item->vehicle->update([
-                'status' => 'rented',
-            ]);
-        }
+            foreach ($rental->items as $item) {
+                $item->update([
+                    'status' => 'active',
+                ]);
 
-        return $rental->fresh(['items.vehicle']);
-    });
+                $item->vehicle->update([
+                    'status' => 'rented',
+                ]);
+            }
+
+            return $rental->fresh(['items.vehicle']);
+        });
     }
 }
