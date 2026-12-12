@@ -10,7 +10,7 @@ import { getAddons } from '../api/addonService';
 import { resolveCartAddons } from '../utils/cartAddons';
 import { buildCartLine, buildServerLine, summarizeLines, getItemDays } from '../utils/pricing';
 import { DP_RATE } from '../data/addons';
-import { BANK_ACCOUNTS } from '../data/bankAccounts';
+import { BANK_ACCOUNTS, QRIS_IMAGE_URL } from '../data/bankAccounts';
 import { RadioGroup, RadioGroupItem } from '../components/ui/radio-group';
 import PageContainer from '../components/PageContainer';
 import CheckoutProgress from '../components/CheckoutProgress';
@@ -20,11 +20,17 @@ import { Check, Copy, FileText, Upload, X } from 'lucide-react';
 const PENDING_PAYMENT_KEY = 'pending_payment';
 const CART_ERRORS_KEY = 'rental_karsa_cart_errors';
 
+// Only offer methods that are actually configured. A method whose channel
+// is missing would show a placeholder the customer cannot use.
 const PAYMENT_METHODS = [
-  { id: 'transfer', label: 'Transfer Bank', description: 'BCA, Mandiri, BNI' },
-  { id: 'qris', label: 'QRIS', description: 'Gopay, OVO, Dana' },
+  BANK_ACCOUNTS.length > 0 && {
+    id: 'transfer',
+    label: 'Transfer Bank',
+    description: BANK_ACCOUNTS.map((bank) => bank.bank.replace(/^Bank\s+/i, '')).join(', '),
+  },
+  QRIS_IMAGE_URL && { id: 'qris', label: 'QRIS', description: 'Gopay, OVO, Dana' },
   { id: 'cash', label: 'Tunai', description: 'Bayar di tempat' },
-];
+].filter(Boolean);
 
 const ALLOWED_PROOF_TYPES = ['image/jpeg', 'image/png', 'application/pdf'];
 const MAX_PROOF_SIZE = 5 * 1024 * 1024;
@@ -49,7 +55,7 @@ export default function Checkout() {
   const [checkoutErrors, setCheckoutErrors] = useState([]);
 
   const [notes, setNotes] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState('transfer');
+  const [paymentMethod, setPaymentMethod] = useState(PAYMENT_METHODS[0]?.id ?? 'cash');
   const [proofFile, setProofFile] = useState(null);
   const [proofError, setProofError] = useState(null);
   const [proofPreview, setProofPreview] = useState(null);
@@ -566,20 +572,23 @@ export default function Checkout() {
                 <p className="text-sm font-semibold text-ink-secondary">
                   Pindai QRIS berikut, lalu unggah bukti pembayaran.
                 </p>
-                <div className="mt-3 flex flex-col items-start gap-2 sm:flex-row sm:items-center">
-                  <div className="flex h-32 w-32 items-center justify-center rounded-xl border border-line bg-raised">
-                    <div className="grid grid-cols-2 gap-1 opacity-25" aria-hidden="true">
-                      <div className="h-10 w-10 rounded-sm bg-white" />
-                      <div className="h-10 w-10 rounded-sm bg-white" />
-                      <div className="h-10 w-10 rounded-sm bg-white" />
-                      <div className="h-10 w-10 rounded-sm bg-white" />
-                    </div>
-                  </div>
+                <div className="mt-3 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+                  <img
+                    src={QRIS_IMAGE_URL}
+                    alt="Kode QRIS pembayaran Rental Karsa"
+                    className="h-40 w-40 rounded-xl border border-line bg-white object-contain p-2"
+                  />
                   <p className="text-xs font-medium text-ink-muted">
-                    Gopay, OVO, Dana, LinkAja, ShopeePay
+                    Gopay, OVO, Dana, LinkAja, ShopeePay. Pastikan nominal sesuai DP yang tertera.
                   </p>
                 </div>
               </div>
+            )}
+
+            {paymentMethod === 'transfer' && BANK_ACCOUNTS.length === 0 && (
+              <p className="mt-5 border-t border-line pt-4 text-sm text-danger" role="alert">
+                Rekening transfer belum dikonfigurasi. Hubungi admin Rental Karsa.
+              </p>
             )}
 
             {paymentMethod === 'cash' && (

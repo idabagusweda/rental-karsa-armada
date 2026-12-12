@@ -55,9 +55,8 @@ export async function getBookedDates(vehicleId) {
   try {
     const response = await client.get(`/api/vehicles/${vehicleId}/booked-dates`)
     return normalize(response.data)
-  } catch (error) {
-    // Fail silently agar kalender tidak crash jika endpoint error
-    console.warn('Could not fetch booked dates:', error)
+  } catch {
+    // Fail silently: an unavailable calendar must not crash the detail page.
     return []
   }
 }

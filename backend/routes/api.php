@@ -18,13 +18,19 @@ use App\Http\Controllers\Api\Admin\ReturnController as AdminReturnController;
 use App\Http\Controllers\Api\Admin\AddonController as AdminAddonController;
 
 use App\Http\Controllers\Api\NotificationController;
+use App\Http\Controllers\Api\PasswordResetController;
 
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
-    Route::post('/register', [AuthController::class, 'register']);
-    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:register');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
     Route::post('/google/exchange', [GoogleAuthController::class, 'exchange'])->middleware('throttle:10,1');
+
+    // Password reset. Both endpoints answer identically for unknown emails so
+    // they cannot be used to enumerate accounts.
+    Route::post('/password/forgot', [PasswordResetController::class, 'sendLink'])->middleware('throttle:password-reset');
+    Route::post('/password/reset', [PasswordResetController::class, 'reset'])->middleware('throttle:password-reset');
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/me', [AuthController::class, 'me']);
@@ -46,16 +52,17 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/rentals/{rental}', [RentalController::class, 'show']);
     Route::get('/rentals/{rental}/invoice', [InvoiceController::class, 'show']);
 
-    // README bagian 5 menyebut POST /api/rentals; bagian 8 menyebut
-    // POST /api/rentals/checkout. Kedua path memakai handler yang sama.
+    // POST /api/rentals/checkout tetap dipertahankan sebagai alias kompatibilitas.
+    // Path kanonik adalah POST /api/rentals.
     Route::post('/rentals/checkout', [RentalController::class, 'store']);
     Route::post('/rentals', [RentalController::class, 'store']);
 
     Route::put('/rentals/{rental}/cancel', [RentalController::class, 'cancel']);
 
-    Route::post('/payments', [PaymentController::class, 'store']);
+    Route::post('/payments', [PaymentController::class, 'store'])->middleware('throttle:payment-submit');
+    Route::get('/payments/{payment}/proof', [PaymentController::class, 'proof']);
 
-    Route::post('/reviews', [ReviewController::class, 'store']);
+    Route::post('/reviews', [ReviewController::class, 'store'])->middleware('throttle:review-submit');
 
     Route::get('/notifications/unread-count', [NotificationController::class,'unreadCount',]);
 

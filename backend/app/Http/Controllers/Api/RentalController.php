@@ -21,6 +21,8 @@ class RentalController extends Controller
 
     public function index(Request $request)
     {
+        $perPage = (int) min(50, max(1, $request->integer('per_page', 20)));
+
         $rentals = $request->user()
             ->rentals()
             ->with([
@@ -31,7 +33,8 @@ class RentalController extends Controller
                 'payments',
             ])
             ->latest()
-            ->get();
+            ->paginate($perPage)
+            ->withQueryString();
 
         return RentalResource::collection($rentals);
     }

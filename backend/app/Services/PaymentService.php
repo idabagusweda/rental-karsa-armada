@@ -42,8 +42,10 @@ class PaymentService
                 'payment_type' => $data['payment_type'],
                 'payment_method' => $data['payment_method'],
                 'amount' => $amount,
+                // Proof of payment is private financial data: store it on the
+                // private disk and serve it only through an authorised route.
                 'payment_proof' => isset($data['payment_proof'])
-                    ? $data['payment_proof']->store('payment-proofs', 'public')
+                    ? $data['payment_proof']->store('payment-proofs', 'local')
                     : null,
                 'status' => 'pending',
             ]);
@@ -120,6 +122,16 @@ class PaymentService
                     'Masih ada pelunasan yang menunggu verifikasi.'
                 );
             }
+
+            // Settlement must clear the remaining base bill exactly. A partial
+            // settlement would let a rental look paid off while a balance
+            // remains, and handover would then proceed on an unpaid rental.
+            if (abs($amount - max(0, $remaining)) > $eps) {
+                $this->fail(
+                    'amount',
+                    'Pelunasan harus sebesar sisa tagihan ('.$rp(max(0, $remaining)).').'
+                );
+            }
         }
     }
 
@@ -170,21 +182,17 @@ class PaymentService
                 ]);
             }
 
-            // A pending rental is reserved only while its initial payment is
-            // being reviewed. Once an admin rejects that payment, release its
-            // booking immediately so another customer can rent the vehicle.
-            // This intentionally does not affect settlement or fine payments:
-            // those belong to rentals that have already progressed past pending.
+            // A rejected initial payment must not destroy the booking. Keep
+            // the rental pending so the customer can upload a corrected proof;
+            // only the customer's own cancellation or an expiry sweep should
+            // cancel a rental.
             if ($data['status'] === 'rejected' && $rental->status === 'pending') {
-                $rental->update([
-                    'status' => 'cancelled',
-                ]);
-
                 $rental->payments()
                     ->where('status', 'pending')
+                    ->where('id', '!=', $payment->id)
                     ->update([
                         'status' => 'rejected',
-                        'rejection_reason' => 'Rental dibatalkan otomatis karena pembayaran ditolak.',
+                        'rejection_reason' => 'Pembayaran lain ditolak bersamaan.',
                     ]);
             }
 

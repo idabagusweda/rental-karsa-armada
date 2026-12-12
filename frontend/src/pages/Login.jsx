@@ -165,7 +165,16 @@ export default function Login() {
           error={passwordError}
           disabled={loading}
         />
-        
+
+        <div className="flex justify-end">
+          <Link
+            to="/forgot-password"
+            className="text-xs font-semibold text-zinc-400 underline underline-offset-4 transition-colors hover:text-white"
+          >
+            Lupa kata sandi?
+          </Link>
+        </div>
+
         {/* Submit CTA Button */}
         <div className="pt-2">
           <button 

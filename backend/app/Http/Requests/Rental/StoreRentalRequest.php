@@ -23,7 +23,7 @@ class StoreRentalRequest extends FormRequest
                 'distinct',
                 'exists:vehicles,id',
             ],
-            'items.*.start_date' => ['required', 'date'],
+            'items.*.start_date' => ['required', 'date', 'after_or_equal:today'],
             'items.*.end_date' => ['required', 'date', 'after_or_equal:items.*.start_date'],
             'items.*.addons' => ['sometimes', 'array'],
             // Payload README mengirim addon_name + price; payload aplikasi mengirim
@@ -36,7 +36,16 @@ class StoreRentalRequest extends FormRequest
             'items.*.addons.*.addon_name' => ['nullable', 'string', 'max:255'],
             'items.*.addons.*.quantity' => ['nullable', 'integer', 'min:1', 'max:100'],
             'items.*.addons.*.price' => ['nullable', 'numeric'],
-            'notes' => ['nullable', 'string'],
+            'notes' => ['nullable', 'string', 'max:2000'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'items.*.start_date.after_or_equal' => 'Tanggal mulai sewa tidak boleh di masa lalu.',
+            'items.*.end_date.after_or_equal' => 'Tanggal selesai tidak boleh sebelum tanggal mulai.',
+            'notes.max' => 'Catatan maksimal 2000 karakter.',
         ];
     }
 

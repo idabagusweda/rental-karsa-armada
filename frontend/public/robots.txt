@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /cart
+Disallow: /checkout
+Disallow: /rentals
+Disallow: /login
+Disallow: /register
+Disallow: /reset-password
+
+Sitemap: https://rentalkarsa.com/sitemap.xml

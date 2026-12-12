@@ -26,6 +26,7 @@ class User extends Authenticatable
         'password',
         'remember_token',
         'google_id',
+        'id_card_number',
     ];
 
     protected function casts(): array
@@ -49,5 +50,32 @@ class User extends Authenticatable
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class);
+    }
+
+    /**
+     * Revoke every API token for this account. Used after a password
+     * change/reset so a stolen token cannot survive a credential rotation.
+     */
+    public function revokeAllTokens(): void
+    {
+        $this->tokens()->delete();
+    }
+
+    /**
+     * Delete this account's expired tokens. Call after issuing a new token so
+     * the table does not grow with tokens Sanctum already refuses to accept.
+     */
+    public function pruneExpiredTokens(): void
+    {
+        $expiration = (int) config('sanctum.expiration', 0);
+
+        if ($expiration <= 0) {
+            return;
+        }
+
+        $this->tokens()
+            ->whereNotNull('expires_at')
+            ->where('expires_at', '<', now())
+            ->delete();
     }
 }

@@ -92,8 +92,9 @@ export function AuthProvider({ children }) {
   const logout = async () => {
     try {
       await client.post('/api/auth/logout');
-    } catch (error) {
-      console.warn('Logout request failed', error);
+    } catch {
+      // The token is cleared locally even if the API call fails, so a broken
+      // connection can never keep the user signed in.
     } finally {
       localStorage.removeItem('token');
       setUser(null);

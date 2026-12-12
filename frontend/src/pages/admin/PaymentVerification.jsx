@@ -30,6 +30,7 @@ import {
   verifyPayment,
   rejectPayment,
 } from "../../api/adminService";
+import { useProofBlobUrl } from "../../utils/proof";
 import {
   Eye,
   RefreshCw,
@@ -40,7 +41,6 @@ import {
   ZoomIn,
 } from "lucide-react";
 
-const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 // Label jenis pembayaran sesuai nilai payment_type di README bagian 6.
 const paymentTypeLabels = {
@@ -48,12 +48,6 @@ const paymentTypeLabels = {
   settlement: "Pelunasan",
   fine: "Denda",
 };
-
-function getProofUrl(proof) {
-  if (!proof) return null;
-  if (proof.startsWith("http://") || proof.startsWith("https://")) return proof;
-  return `${apiUrl.replace(/\/$/, "")}/storage/${proof.replace(/^\//, "")}`;
-}
 
 function ProofThumb({ src, alt }) {
   const [failed, setFailed] = useState(false);
@@ -80,6 +74,24 @@ function ProofThumb({ src, alt }) {
   );
 }
 
+function ProofThumbRow({ paymentId, alt }) {
+  const { url, loading, error } = useProofBlobUrl(paymentId, true);
+
+  if (loading || error || !url) {
+    return (
+      <span
+        className="flex h-full w-full items-center justify-center text-ink-muted"
+        title={error ? "Bukti tidak tersedia" : "Memuat bukti"}
+        aria-label={error ? "Bukti tidak tersedia" : "Memuat bukti"}
+      >
+        <ImageOff className="h-4 w-4" />
+      </span>
+    );
+  }
+
+  return <img src={url} alt={alt} className="h-full w-full object-cover" />;
+}
+
 function VerificationModal({ isOpen, onClose, payment, onSuccess }) {
   const [action, setAction] = useState(null);
   const [rejectionNote, setRejectionNote] = useState("");
@@ -87,6 +99,9 @@ function VerificationModal({ isOpen, onClose, payment, onSuccess }) {
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [proofFailed, setProofFailed] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  // Hooks must run on every render, so fetch before the early return below.
+  const { url: proofUrl, loading: proofLoading, error: proofError } =
+    useProofBlobUrl(payment?.id, Boolean(payment?.has_proof || payment?.payment_proof));
 
   useEffect(() => {
     if (isOpen) {
@@ -100,7 +115,6 @@ function VerificationModal({ isOpen, onClose, payment, onSuccess }) {
 
   if (!isOpen || !payment) return null;
 
-  const proofUrl = payment.proof_url || getProofUrl(payment.payment_proof);
   const bookingCode =
     payment.rental?.booking_code || `RENTAL #${payment.rental_id}`;
   const customerName =
@@ -314,7 +328,7 @@ function VerificationModal({ isOpen, onClose, payment, onSuccess }) {
                 type="button"
                 className="relative flex min-h-64 w-full items-center justify-center overflow-hidden rounded-xl border border-line bg-raised transition-colors hover:border-line-strong group disabled:cursor-default"
                 onClick={() => setIsImageModalOpen(true)}
-                disabled={!proofUrl || proofFailed}
+                disabled={!proofUrl || proofFailed || proofError}
                 aria-label="Perbesar bukti pembayaran"
               >
                 {proofUrl && !proofFailed ? (
@@ -327,10 +341,14 @@ function VerificationModal({ isOpen, onClose, payment, onSuccess }) {
                 ) : (
                   <span className="flex flex-col items-center gap-2 text-sm text-ink-muted">
                     <ImageOff className="h-6 w-6" aria-hidden="true" />
-                    Bukti tidak tersedia
+                    {proofLoading
+                      ? "Memuat bukti pembayaran..."
+                      : proofError
+                        ? "Bukti gagal dimuat"
+                        : "Bukti tidak tersedia"}
                   </span>
                 )}
-                {proofUrl && !proofFailed && (
+                {proofUrl && !proofFailed && !proofError && (
                   <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/30">
                     <span className="rounded-full border border-line bg-card/90 p-3 text-ink opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
                       <ZoomIn className="h-5 w-5" />
@@ -524,9 +542,9 @@ export default function PaymentVerification() {
                         title="Lihat bukti transfer"
                         aria-label={`Lihat bukti transfer ${bookingCode}`}
                       >
-                        {payment.payment_proof ? (
-                          <ProofThumb
-                            src={payment.proof_url || getProofUrl(payment.payment_proof)}
+                        {payment.has_proof || payment.payment_proof ? (
+                          <ProofThumbRow
+                            paymentId={payment.id}
                             alt={`Bukti transfer ${bookingCode}`}
                           />
                         ) : (
