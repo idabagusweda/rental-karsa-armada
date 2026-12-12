@@ -23,3 +23,8 @@ Desktop.ini
 
 # Reference files (not part of application)
 README-Reference.md
+
+# Test and build output
+frontend/coverage/
+frontend/dist/
+backend/coverage.xml
