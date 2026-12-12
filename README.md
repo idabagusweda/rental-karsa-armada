@@ -5,13 +5,13 @@
 <h1 align="center">Rental Karsa</h1>
 
 <p align="center">
-  Aplikasi web penyewaan dan pengelolaan armada kendaraan dengan katalog publik, checkout multi-unit, pembayaran, serta dashboard admin.
+  A web application for vehicle rental and fleet management with public catalog, multi-unit checkout, payment processing, and admin dashboard.
 </p>
 
 <p align="center">
-  <a href="https://github.com/idabagusweda/rental-karsa-armada">Repositori GitHub</a>
+  <a href="https://github.com/idabagusweda/rental-karsa-armada">GitHub Repository</a>
   &nbsp;·&nbsp;
-  <a href="./docs/API.md">Dokumentasi API</a>
+  <a href="./docs/API.md">API Documentation</a>
 </p>
 
 <p align="center">
@@ -25,84 +25,84 @@
 
 ---
 
-## Ringkasan
+## Overview
 
-Rental Karsa adalah aplikasi rental kendaraan dengan arsitektur monorepo dan frontend React yang berkomunikasi dengan backend Laravel REST API. Pelanggan dapat mencari kendaraan, mengatur tanggal dan add-on, membuat satu transaksi untuk beberapa unit, mengirim pembayaran, mengunduh invoice, dan melihat notifikasi. Admin mengelola kendaraan, kategori, add-on, pembayaran, serah terima, dan pengembalian.
+Rental Karsa is a vehicle rental application with a monorepo architecture and a React frontend that communicates with a Laravel REST API backend. Customers can search for vehicles, configure dates and add-ons, create a single transaction for multiple units, submit payments, download invoices, and view notifications. Admins manage vehicles, categories, add-ons, payments, handovers, and returns.
 
-Checkout dan pembayaran dihitung serta divalidasi di server. Laravel Sanctum melindungi endpoint pengguna; middleware admin membatasi endpoint pengelolaan.
+Checkout and payment calculations are performed and validated server-side. Laravel Sanctum protects user endpoints; admin middleware restricts management endpoints.
 
-## Fitur
+## Features
 
-### Pelanggan
+### Customer
 
-- **Akun:** Registrasi dan login email/password; login Google tersedia bila OAuth dikonfigurasi.
-- **Katalog:** Cari dan filter kendaraan, lihat detail, ulasan, serta tanggal yang sudah dipesan.
-- **Keranjang dan checkout:** Pesan beberapa kendaraan dalam satu rental, dengan tanggal dan add-on per unit.
-- **Pembayaran:** Ajukan DP, pelunasan, atau pembayaran denda dengan bukti transfer; pembayaran tunai tidak memerlukan bukti.
-- **Riwayat rental:** Lihat status dan rincian transaksi, batalkan rental yang masih pending, serta unduh invoice PDF.
-- **Ulasan dan notifikasi:** Beri rating untuk unit yang disewa dan kelola notifikasi dalam aplikasi.
+- **Account:** Register and login with email/password; Google login available when OAuth is configured.
+- **Catalog:** Search and filter vehicles, view details, reviews, and booked dates.
+- **Cart and checkout:** Book multiple vehicles in one rental, with dates and add-ons per unit.
+- **Payment:** Submit down payment, settlement, or penalty payment with transfer proof; cash payments do not require proof.
+- **Rental history:** View transaction status and details, cancel pending rentals, and download PDF invoices.
+- **Reviews and notifications:** Rate rented units and manage in-app notifications.
 
 ### Admin
 
-- Kelola kendaraan, kategori, dan master add-on.
-- Verifikasi atau tolak pembayaran.
-- Catat serah terima kendaraan dan pengembalian parsial.
-- Lihat laporan pengembalian serta denda.
-- Pantau ringkasan melalui dashboard.
+- Manage vehicles, categories, and master add-ons.
+- Verify or reject payments.
+- Record vehicle handovers and partial returns.
+- View return reports and penalties.
+- Monitor summary through dashboard.
 
-## Teknologi
+## Technology Stack
 
-| Area | Teknologi |
+| Area | Technology |
 | --- | --- |
 | Frontend | React 19, Vite 6, JavaScript |
-| UI dan styling | Tailwind CSS 4, Radix UI, Lucide React |
-| Routing dan HTTP | React Router 7, Axios |
+| UI and styling | Tailwind CSS 4, Radix UI, Lucide React |
+| Routing and HTTP | React Router 7, Axios |
 | Backend API | Laravel 13, PHP 8.3+, Laravel Sanctum |
-| Database | MySQL 8 untuk Docker; SQLite atau MySQL untuk pengembangan manual |
-| OAuth | Laravel Socialite, Google OAuth opsional |
+| Database | MySQL 8 for Docker; SQLite or MySQL for manual development |
+| OAuth | Laravel Socialite, optional Google OAuth |
 | Invoice | barryvdh/laravel-dompdf |
-| Email | Laravel Mail dan queue; mailer lokal menulis ke log |
+| Email | Laravel Mail and queue; local mailer writes to log |
 | Container | Docker Compose |
 
-## Mulai
+## Getting Started
 
-### Prasyarat
+### Prerequisites
 
 - Git
-- Docker Desktop dan Docker Compose plugin untuk cara Docker; atau PHP 8.3+, Composer, Node.js, npm, dan SQLite/MySQL untuk cara manual.
-- Google OAuth hanya diperlukan bila login Google hendak dipakai.
+- Docker Desktop and Docker Compose plugin for Docker method; or PHP 8.3+, Composer, Node.js, npm, and SQLite/MySQL for manual method.
+- Google OAuth only required if Google login will be used.
 
-### 1. Clone repositori
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/idabagusweda/rental-karsa-armada.git
 cd rental-karsa-armada
 ```
 
-### 2. Jalankan dengan Docker Compose
+### 2. Run with Docker Compose
 
-Salin file environment backend dan frontend:
+Copy backend and frontend environment files:
 
 ```bash
 cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env
 ```
 
-Compose mengatur kredensial MySQL untuk service backend. Nilai database lokal ada di `docker-compose.yml`: database `rental_karsa_db`, user `rental_karsa_user`, password `secret`. Jangan gunakan kredensial contoh ini untuk lingkungan publik.
+Compose configures MySQL credentials for the backend service. Local database values are in `docker-compose.yml`: database `rental_karsa_db`, user `rental_karsa_user`, password `secret`. Do not use these example credentials in public environments.
 
 ```bash
 docker compose up -d --build
 docker compose exec backend php artisan migrate --seed
 ```
 
-Seed data mencakup akun demo dan data katalog. Akses:
+Seed data includes demo accounts and catalog data. Access:
 
 - Frontend: [http://localhost:5173](http://localhost:5173)
 - Backend: [http://localhost:8000](http://localhost:8000)
 - API: [http://localhost:8000/api](http://localhost:8000/api)
 - MySQL: `localhost:3306`
 
-Perintah Docker yang berguna:
+Useful Docker commands:
 
 ```bash
 docker compose logs -f
@@ -110,9 +110,9 @@ docker compose exec backend php artisan queue:work
 docker compose down
 ```
 
-`docker compose down` mempertahankan volume database. Hindari `docker compose down -v` kecuali memang ingin menghapus data lokal.
+`docker compose down` preserves database volumes. Avoid `docker compose down -v` unless you want to delete local data.
 
-### 3. Jalankan tanpa Docker
+### 3. Run without Docker
 
 #### Backend
 
@@ -124,24 +124,24 @@ php artisan key:generate
 touch database/database.sqlite
 ```
 
-Pastikan `.env` menggunakan SQLite:
+Ensure `.env` uses SQLite:
 
 ```env
 DB_CONNECTION=sqlite
 ```
 
-Migrasikan, isi data demo, lalu jalankan server:
+Migrate, seed demo data, then run server:
 
 ```bash
 php artisan migrate --seed
 php artisan serve
 ```
 
-Backend berjalan di `http://localhost:8000`. Untuk MySQL, ubah `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` sesuai server lokal.
+Backend runs at `http://localhost:8000`. For MySQL, change `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` according to your local server.
 
 #### Frontend
 
-Di terminal terpisah:
+In a separate terminal:
 
 ```bash
 cd frontend
@@ -150,111 +150,111 @@ npm install
 npm run dev
 ```
 
-Vite berjalan di `http://localhost:5173`. `VITE_API_URL` harus menunjuk ke origin backend, default `http://localhost:8000`.
+Vite runs at `http://localhost:5173`. `VITE_API_URL` must point to the backend origin, default `http://localhost:8000`.
 
-## Environment
+## Environment Variables
 
 ### Backend (`backend/.env`)
 
-Mulai dari `backend/.env.example`. `APP_KEY` perlu dibuat dengan `php artisan key:generate`.
+Start from `backend/.env.example`. `APP_KEY` needs to be generated with `php artisan key:generate`.
 
-| Variabel | Keterangan |
+| Variable | Description |
 | --- | --- |
-| `APP_URL` | URL backend, default `http://localhost:8000`. |
-| `DB_CONNECTION` | `sqlite` untuk setup manual bawaan; Compose menyuntikkan `mysql`. |
-| `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Koneksi MySQL bila digunakan. |
-| `FRONTEND_URL` | Origin frontend untuk redirect OAuth, default `http://localhost:5173`. |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | Kredensial Google OAuth; opsional. Callback default `${APP_URL}/auth/google/callback`. |
-| `MAIL_MAILER` | Default `log`; email lokal masuk log, bukan inbox. Atur SMTP untuk pengiriman sungguhan. |
+| `APP_URL` | Backend URL, default `http://localhost:8000`. |
+| `DB_CONNECTION` | `sqlite` for default manual setup; Compose injects `mysql`. |
+| `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | MySQL connection when used. |
+| `FRONTEND_URL` | Frontend origin for OAuth redirect, default `http://localhost:5173`. |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | Google OAuth credentials; optional. Default callback `${APP_URL}/auth/google/callback`. |
+| `MAIL_MAILER` | Default `log`; local emails go to log, not inbox. Configure SMTP for real delivery. |
 
-Untuk OAuth Google, daftarkan callback yang sama dengan `GOOGLE_REDIRECT_URI` di Google Cloud Console. Isi credential pada `.env` backend, lalu jalankan `php artisan config:clear` setelah perubahan konfigurasi.
+For Google OAuth, register the same callback as `GOOGLE_REDIRECT_URI` in Google Cloud Console. Fill credentials in backend `.env`, then run `php artisan config:clear` after configuration changes.
 
-Untuk email SMTP, isi `MAIL_MAILER=smtp`, `MAIL_SCHEME`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, dan `MAIL_FROM_NAME`. Email status pembayaran memakai queue, jadi jalankan worker:
+For SMTP email, fill `MAIL_MAILER=smtp`, `MAIL_SCHEME`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, and `MAIL_FROM_NAME`. Payment status emails use queue, so run worker:
 
 ```bash
 php artisan queue:work
 ```
 
-Di Docker, jalankan `docker compose exec backend php artisan queue:work`.
+In Docker, run `docker compose exec backend php artisan queue:work`.
 
 ### Frontend (`frontend/.env`)
 
-| Variabel | Keterangan |
+| Variable | Description |
 | --- | --- |
-| `VITE_API_URL` | URL backend API origin, default `http://localhost:8000`. |
-| `VITE_USE_MOCK` | Disediakan di template environment; fitur mock belum digunakan aplikasi. |
+| `VITE_API_URL` | Backend API origin URL, default `http://localhost:8000`. |
+| `VITE_USE_MOCK` | Provided in environment template; mock feature not yet used by application. |
 
-> Variabel `VITE_` ikut masuk bundle browser. Jangan simpan secret di environment frontend. Jangan commit file `.env`.
+> `VITE_` variables are included in the browser bundle. Do not store secrets in frontend environment. Do not commit `.env` files.
 
-## Akun Demo
+## Demo Accounts
 
-Seeder lokal membuat akun berikut dengan password `password123`:
+Local seeder creates the following accounts with password `password123`:
 
-| Peran | Email |
+| Role | Email |
 | --- | --- |
 | Admin | `admin@rental.com` |
 | Customer | `budi@gmail.com` |
 | Customer | `siti@gmail.com` |
 
-Akun ini hanya untuk development/demo lokal. Ganti atau hapus kredensial demo sebelum deployment; jangan gunakan password contoh pada sistem publik.
+These accounts are for local development/demo only. Change or remove demo credentials before deployment; do not use example passwords in public systems.
 
-## Logika Bisnis
+## Business Logic
 
-- Checkout menerima beberapa kendaraan di satu rental dan dijalankan dalam transaksi database.
-- Kendaraan yang sama tidak dapat dipesan pada rentang yang bentrok dengan rental aktif atau pending. Tanggal mulai dan selesai yang sama dihitung satu hari.
-- Harga kendaraan dan add-on dihitung ulang server; nominal dari klien tidak dipercaya. Add-on dapat bertarif per hari atau sekali bayar.
-- DP minimum 30% dari total rental. Pelunasan hanya dapat diajukan setelah DP diverifikasi dan tidak boleh melebihi sisa tagihan.
-- Pengembalian dicatat per unit. Rental menjadi completed setelah seluruh unit dikembalikan. Denda keterlambatan dihitung berdasarkan tarif kendaraan saat pengembalian; tarif historis transaksi belum disimpan.
-- Email pembayaran masuk queue. Notifikasi dalam aplikasi terpisah dari email.
+- Checkout accepts multiple vehicles in one rental and runs in a database transaction.
+- The same vehicle cannot be booked in a date range that conflicts with active or pending rentals. Same start and end date counts as one day.
+- Vehicle and add-on prices are recalculated server-side; client amounts are not trusted. Add-ons can be priced per day or one-time.
+- Minimum down payment is 30% of total rental. Settlement can only be submitted after down payment is verified and must not exceed remaining balance.
+- Returns are recorded per unit. Rental becomes completed after all units are returned. Late penalties are calculated based on vehicle rate at return time; historical transaction rates are not yet stored.
+- Payment emails use queue. In-app notifications are separate from email.
 
-Detail kontrak endpoint, payload, status, dan kode respons tersedia di [`docs/API.md`](./docs/API.md). Koleksi Postman ada di [`docs/Postman_Collection.json`](./docs/Postman_Collection.json); impor lalu set `base_url` ke `http://localhost:8000/api`. Diagram ERD ada di [`docs/ERD Skema Database.png`](./docs/ERD%20Skema%20Database.png). Fitur tambahan dijelaskan di [`docs/FITUR_TAMBAHAN.md`](./docs/FITUR_TAMBAHAN.md).
+Detailed endpoint contracts, payloads, statuses, and response codes are available in [`docs/API.md`](./docs/API.md). Postman collection is in [`docs/Postman_Collection.json`](./docs/Postman_Collection.json); import then set `base_url` to `http://localhost:8000/api`. ERD diagram is in [`docs/ERD Skema Database.png`](./docs/ERD%20Skema%20Database.png). Additional features are documented in [`docs/FITUR_TAMBAHAN.md`](./docs/FITUR_TAMBAHAN.md).
 
-## Struktur Proyek
+## Project Structure
 
 ```text
 rental-karsa-armada/
 ├── backend/
 │   ├── app/                    # Controllers, models, requests, services, resources
 │   ├── database/               # Migrations, factories, seeders
-│   ├── routes/                 # API dan web routes
-│   └── tests/                  # Feature dan unit tests
-├── docs/                       # API, ERD, Postman collection, catatan fitur
+│   ├── routes/                 # API and web routes
+│   └── tests/                  # Feature and unit tests
+├── docs/                       # API, ERD, Postman collection, feature notes
 ├── frontend/
-│   ├── public/images/           # Logo, gambar hero, gambar kendaraan
+│   ├── public/images/           # Logo, hero images, vehicle images
 │   └── src/
-│       ├── api/                 # Axios clients dan service API
-│       ├── components/          # Komponen bersama dan UI
+│       ├── api/                 # Axios clients and API services
+│       ├── components/          # Shared and UI components
 │       ├── context/             # Auth, cart, toast state
-│       └── pages/               # Halaman customer dan admin
+│       └── pages/               # Customer and admin pages
 ├── docker-compose.yml
 └── README.md
 ```
 
-## Pengujian dan Build
+## Testing and Build
 
-Jalankan test backend:
+Run backend tests:
 
 ```bash
 cd backend
 php artisan test
 ```
 
-Build frontend untuk produksi:
+Build frontend for production:
 
 ```bash
 cd frontend
 npm run build
 ```
 
-Hasil build ada di `frontend/dist/`. Cek lint frontend dengan `npm run lint` dari folder `frontend/`. Deployment produksi perlu konfigurasi hosting untuk frontend, backend, database, storage publik, email/queue, URL API, dan OAuth bila digunakan; repositori ini tidak menetapkan live demo.
+Build output is in `frontend/dist/`. Check frontend linting with `npm run lint` from the `frontend/` folder. Production deployment requires hosting configuration for frontend, backend, database, public storage, email/queue, API URL, and OAuth if used; this repository does not specify a live demo.
 
-## Kontribusi
+## Contributing
 
-1. Buat branch fitur atau perbaikan, misalnya `feat/vehicle-filter` atau `fix/checkout-validation`.
-2. Buat perubahan dan jalankan test/build yang relevan.
-3. Buka Pull Request ke branch `main` dengan ringkasan dan hasil verifikasi.
+1. Create a feature or fix branch, for example `feat/vehicle-filter` or `fix/checkout-validation`.
+2. Make changes and run relevant tests/builds.
+3. Open a Pull Request to `main` branch with summary and verification results.
 
-Jangan commit `.env`, token, password, atau credential layanan. Perbarui dokumentasi API/README saat konfigurasi atau perilaku aplikasi berubah.
+Do not commit `.env`, tokens, passwords, or service credentials. Update API/README documentation when configuration or application behavior changes.
 
 ---
 
