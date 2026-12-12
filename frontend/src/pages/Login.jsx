@@ -202,9 +202,9 @@ export default function Login() {
         </div>
         
         {/* Social Auth Buttons */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
           <button
-            className="flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-gray-300 text-xs sm:text-sm font-semibold transition-all hover:border-zinc-600 shadow-sm disabled:cursor-wait disabled:opacity-60"
+            className="flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl border border-zinc-700 bg-zinc-800 py-3 text-xs font-semibold text-gray-300 hover:bg-zinc-700 sm:text-sm transition-all hover:border-zinc-600 shadow-sm disabled:cursor-wait disabled:opacity-60"
             type="button"
             onClick={handleGoogleLogin}
             disabled={loading || googleLoading}
@@ -220,7 +220,7 @@ export default function Login() {
             title="Login dengan Apple akan tersedia pada pembaruan berikutnya"
           >
             <AppleIcon />
-            <span>Apple (Segera)</span>
+            <span>Apple<span className="hidden min-[380px]:inline"> (Segera)</span></span>
           </button>
         </div>
       </form>

@@ -16,7 +16,7 @@ export default function AdminLayout({ children, maxWidth = "max-w-[120rem]" }) {
 
   return (
     <div className="flex min-h-screen bg-bg text-ink">
-      <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-card px-4 lg:hidden">
+      <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-card px-[var(--container-gutter)] lg:hidden">
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
@@ -41,7 +41,7 @@ export default function AdminLayout({ children, maxWidth = "max-w-[120rem]" }) {
           collapsed ? "lg:ml-[72px]" : "lg:ml-64",
         )}
       >
-        <div className={cn("mx-auto w-full p-4 sm:p-5 md:p-8", maxWidth)}>
+        <div className={cn("mx-auto w-full px-[clamp(1rem,2vw,2.5rem)] py-4 sm:py-5 md:py-8", maxWidth)}>
           {children}
         </div>
       </main>

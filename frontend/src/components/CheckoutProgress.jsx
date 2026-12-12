@@ -25,7 +25,7 @@ export default function CheckoutProgress({ active = 1 }) {
           >
             <span
               className={cn(
-                "flex h-5 w-5 items-center justify-center rounded-full border text-[10px] font-bold tnum",
+                "flex h-5 w-5 items-center justify-center rounded-full border text-3xs font-bold tnum",
                 isActive && "border-accent bg-accent text-black",
                 isDone && "border-line-strong bg-raised text-ink",
                 !isActive && !isDone && "border-line text-ink-muted",

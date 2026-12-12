@@ -59,10 +59,10 @@ function RentalStatusStrip({ rentals, loading }) {
 
   return (
     <section aria-label="Ringkasan status rental">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5 2xl:grid-cols-6">
         {statuses.map((key) => (
           <Card key={key} className="px-4 py-3.5">
-            <p className="text-[12px] text-ink-muted">
+            <p className="text-xs text-ink-muted">
               {getStatusLabel("rental", key)}
             </p>
             <p className="mt-0.5 text-2xl font-bold text-ink tnum">
@@ -143,8 +143,8 @@ function ActionCards({ pendingPayments, approvedRentals, overdueItems }) {
                 >
                   {label}
                 </p>
-                <p className="text-[12px] text-ink-muted mt-0.5">{desc}</p>
-                <p className="mt-3 inline-flex items-center gap-1 text-[12px] font-semibold text-ink-secondary group-hover:text-ink">
+                <p className="text-xs text-ink-muted mt-0.5">{desc}</p>
+                <p className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-ink-secondary group-hover:text-ink">
                   {highlight ? "Tindak lanjuti" : "Buka halaman"}
                 </p>
               </Card>
@@ -187,7 +187,7 @@ function RevenueBreakdown({ payments }) {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-base font-semibold text-ink">Pendapatan Terverifikasi</h2>
-          <p className="text-[12px] text-ink-muted mt-0.5">
+          <p className="text-xs text-ink-muted mt-0.5">
             Berdasarkan tipe pembayaran (DP / pelunasan / denda)
           </p>
         </div>
@@ -201,7 +201,7 @@ function RevenueBreakdown({ payments }) {
           const pct = total > 0 ? Math.round((r.value / total) * 100) : 0;
           return (
             <div key={r.key}>
-              <div className="flex items-center justify-between text-[12px] mb-1">
+              <div className="flex items-center justify-between text-xs mb-1">
                 <span className="text-ink-secondary font-medium">{r.label}</span>
                 <span className="text-ink-muted tnum">
                   {formatRupiah(r.value)} ({pct}%)
@@ -219,7 +219,7 @@ function RevenueBreakdown({ payments }) {
       </div>
 
       {total === 0 && (
-        <p className="text-[12px] text-ink-muted mt-4">
+        <p className="text-xs text-ink-muted mt-4">
           Belum ada pembayaran terverifikasi. Verifikasi bukti transfer di menu
           Verifikasi Pembayaran.
         </p>
@@ -279,7 +279,7 @@ function MonthlyRevenueChart({ payments }) {
     <Card className="p-5 h-full flex flex-col" data-purpose="performance-report">
       <div>
         <h2 className="text-base font-semibold text-ink">Pendapatan Bulanan</h2>
-        <p className="text-[12px] text-ink-muted mt-0.5">
+        <p className="text-xs text-ink-muted mt-0.5">
           Pembayaran terverifikasi per bulan
         </p>
       </div>
@@ -290,7 +290,7 @@ function MonthlyRevenueChart({ payments }) {
           <p className="text-sm font-medium text-ink-secondary">
             Belum ada data pendapatan
           </p>
-          <p className="text-[12px] text-ink-muted mt-1">
+          <p className="text-xs text-ink-muted mt-1">
             Grafik muncul setelah ada pembayaran yang diverifikasi.
           </p>
         </div>
@@ -301,7 +301,7 @@ function MonthlyRevenueChart({ payments }) {
             <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
               {[1, 0.5, 0].map((ratio) => (
                 <div key={ratio} className="flex items-center gap-2">
-                  <span className="w-12 shrink-0 text-right text-[10px] text-ink-muted tnum">
+                  <span className="w-12 shrink-0 text-right text-3xs text-ink-muted tnum">
                     {ratio === 1 ? formatRupiah(chart.max) : ratio === 0.5 ? formatRupiah(Math.round(chart.max / 2)) : "Rp0"}
                   </span>
                   <span className="h-px flex-1 bg-line" />
@@ -322,7 +322,7 @@ function MonthlyRevenueChart({ payments }) {
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <div className="flex-1 h-full flex flex-col items-center justify-end min-w-0 cursor-default">
-                          <span className="mb-1 text-[10px] font-semibold text-ink-secondary tnum whitespace-nowrap">
+                          <span className="mb-1 text-3xs font-semibold text-ink-secondary tnum whitespace-nowrap">
                             {b.total > 0 && (!dense || isLast)
                               ? new Intl.NumberFormat("id-ID", {
                                   notation: "compact",
@@ -358,7 +358,7 @@ function MonthlyRevenueChart({ payments }) {
             {chart.bars.map((b, i) => (
               <span
                 key={b.key}
-                className={`flex-1 truncate text-center text-[10px] sm:text-[11px] ${
+                className={`flex-1 truncate text-center text-3xs sm:text-2xs ${
                   i === lastIdx ? "font-semibold text-ink" : "text-ink-muted"
                 }`}
               >
@@ -402,7 +402,7 @@ function FleetPanel({ vehicles, overdueUnits, loading }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-base font-semibold text-ink">Ringkasan Armada</h2>
-          <p className="mt-0.5 text-[12px] text-ink-muted">
+          <p className="mt-0.5 text-xs text-ink-muted">
             {vehicles.length} unit terdaftar
           </p>
         </div>
@@ -426,12 +426,12 @@ function FleetPanel({ vehicles, overdueUnits, loading }) {
       </div>
 
       <div className="mt-4 flex-1">
-        <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+        <p className="mb-2 text-2xs font-semibold uppercase tracking-wider text-ink-muted">
           Butuh Perhatian
         </p>
 
         {overdueItems.length === 0 && dueTodayItems.length === 0 ? (
-          <p className="flex items-center gap-2 py-3 text-[12px] text-ink-muted">
+          <p className="flex items-center gap-2 py-3 text-xs text-ink-muted">
             <CircleCheck className="h-4 w-4 text-success" aria-hidden="true" />
             Tidak ada unit yang jatuh tempo hari ini atau terlambat.
           </p>
@@ -465,7 +465,7 @@ function FleetPanel({ vehicles, overdueUnits, loading }) {
               >
                 <div className="min-w-0 flex-1">
                   <p
-                    className="truncate text-[13px] font-medium text-ink-secondary"
+                    className="truncate text-sm font-medium text-ink-secondary"
                     title={v.name}
                   >
                     {v.name}
@@ -474,7 +474,7 @@ function FleetPanel({ vehicles, overdueUnits, loading }) {
                 <StatusBadge kind="vehicle" status="maintenance" />
                 <Link
                   to="/admin/vehicles"
-                  className="shrink-0 text-[12px] font-semibold text-ink hover:underline"
+                  className="shrink-0 text-xs font-semibold text-ink hover:underline"
                 >
                   Kelola Armada
                 </Link>
@@ -498,11 +498,11 @@ function AttentionRow({ item, status, tone }) {
       className={`flex min-w-0 flex-wrap items-center gap-3 rounded-lg border px-3 py-2 ${tone}`}
     >
       <div className="min-w-[10rem] flex-1">
-        <p className="truncate text-[13px] font-medium text-ink" title={name}>
+        <p className="truncate text-sm font-medium text-ink" title={name}>
           {name}
         </p>
         {meta && (
-          <p className="truncate text-[11px] text-ink-muted" title={meta}>
+          <p className="truncate text-2xs text-ink-muted" title={meta}>
             {meta}
           </p>
         )}
@@ -511,7 +511,7 @@ function AttentionRow({ item, status, tone }) {
         <StatusBadge kind="schedule" status={status} />
         <Link
           to="/admin/returns"
-          className="shrink-0 text-[12px] font-semibold text-ink hover:underline"
+          className="shrink-0 text-xs font-semibold text-ink hover:underline"
         >
           Pengembalian
         </Link>
@@ -659,7 +659,7 @@ export default function Dashboard() {
             overdueItems={overdueCount}
           />
           <RentalStatusStrip rentals={rentals} loading={loading} />
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <RevenueBreakdown payments={payments} />
             <MonthlyRevenueChart payments={payments} />
           </div>

@@ -241,7 +241,7 @@ export default function DateRangePicker({ bookedRanges = [], value, onChange, mi
           <span>Sudah dipesan</span>
         </div>
       </div>
-      <p className="mt-4 text-[10px] text-gray-500 font-medium">* Ketersediaan tanggal akan diperiksa saat checkout.</p>
+      <p className="mt-4 text-3xs text-gray-500 font-medium">* Ketersediaan tanggal akan diperiksa saat checkout.</p>
     </div>
   );
 }

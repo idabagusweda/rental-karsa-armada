@@ -51,15 +51,15 @@ function RentalSteps() {
   ];
 
   return (
-    <section id="cara-booking" className="scroll-mt-28 bg-[#0b0c0e] text-white py-20 lg:py-24">
-      <div className="max-w-340 mx-auto px-6">
+    <section id="cara-booking" className="scroll-mt-28 bg-[#0b0c0e] py-[clamp(3rem,7vw,5rem)] text-white">
+      <div className="container-page">
         <div className="max-w-3xl mx-auto text-center mb-14 lg:mb-20">
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight text-white">
+          <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-white">
             Booking dalam 3 langkah
           </h2>
         </div>
 
-        <ol className="relative flex flex-col lg:block lg:h-85 gap-8 lg:gap-0">
+        <ol className="relative flex flex-col gap-8 lg:block lg:h-[clamp(19rem,22vw,22rem)] lg:gap-0">
           {/* Vertical Road (Mobile & Tablet) */}
           <div className="absolute top-8 bottom-8 left-9 w-6 -translate-x-1/2 bg-[#15181C] border-x border-[#23272e] lg:hidden" aria-hidden="true">
             <div className="absolute inset-y-0 left-1/2 -translate-x-px w-0.5 bg-[repeating-linear-gradient(to_bottom,transparent,transparent_6px,rgba(255,255,255,0.6)_6px,rgba(255,255,255,0.6)_14px)]"></div>
@@ -77,9 +77,9 @@ function RentalSteps() {
           {steps.map((step) => (
             <li 
               key={step.id}
-              className={`relative flex lg:absolute lg:-translate-x-1/2 flex-row lg:flex-col items-center lg:w-65 gap-6 lg:gap-0 ${step.positionClass}`}
+              className={`relative flex flex-row lg:absolute lg:-translate-x-1/2 lg:flex-col items-center gap-6 lg:w-[clamp(14rem,17vw,17rem)] lg:gap-0 ${step.positionClass}`}
             >
-              <div className="relative z-10 w-18 h-18 lg:w-22 lg:h-22 shrink-0 bg-zinc-800 border border-zinc-700 rounded-full flex items-center justify-center lg:-mt-11">
+              <div className="relative z-10 flex h-18 w-18 shrink-0 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 lg:-mt-11 lg:h-22 lg:w-22">
                 <div className="absolute -top-1 -right-1 lg:-top-1.5 lg:-right-1.5 w-6 h-6 lg:w-7 lg:h-7 bg-white text-black rounded-full flex items-center justify-center text-xs lg:text-sm font-bold border-2 border-black">
                   {step.id}
                 </div>
@@ -88,7 +88,7 @@ function RentalSteps() {
               
               <div className="flex-1 lg:flex-none lg:mt-4 lg:text-center text-left">
                 <h3 className="text-lg font-bold text-white">{step.title}</h3>
-                <p className="text-sm text-gray-400 mt-1 lg:max-w-65 mx-auto leading-relaxed">{step.desc}</p>
+                <p className="mt-1 text-sm leading-relaxed text-gray-400 lg:mx-auto lg:max-w-[clamp(14rem,17vw,17rem)]">{step.desc}</p>
               </div>
             </li>
           ))}

@@ -113,7 +113,7 @@ export default function BookingSummary({ vehicle, pricing, dates, isAvailable })
       <div className="border-t border-dashed border-zinc-700 pt-5 mb-5">
         <div className="flex justify-between items-end mb-2">
           <span className="text-base font-bold text-white">TOTAL</span>
-          <span className="text-2xl font-black text-white">{formatRupiah(pricing.grandTotal)}</span>
+          <span className="text-2xl font-extrabold text-white">{formatRupiah(pricing.grandTotal)}</span>
         </div>
         <div className="flex justify-between items-center text-sm font-bold text-gray-400">
           <span>Estimasi DP (30%)</span>

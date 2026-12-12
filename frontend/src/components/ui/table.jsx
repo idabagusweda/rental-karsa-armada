@@ -2,7 +2,12 @@ import * as React from "react";
 import { cn } from "../../lib/utils";
 
 const Table = React.forwardRef(({ className, ...props }, ref) => (
-  <div className="relative w-full overflow-x-auto">
+  <div
+    className="scroll-x relative w-full"
+    tabIndex={0}
+    role="region"
+    aria-label="Tabel data, geser horizontal untuk kolom lain"
+  >
     <table
       ref={ref}
       className={cn("w-full caption-bottom text-sm border-collapse", className)}

@@ -72,7 +72,7 @@ function normalizeRating(value) {
 function FilterSection({ title, children, className }) {
   return (
     <section className={cn('space-y-3', className)}>
-      <h2 className="text-[11px] font-bold uppercase tracking-wider text-ink">
+      <h2 className="text-2xs font-bold uppercase tracking-wider text-ink">
         {title}
       </h2>
       {children}
@@ -84,13 +84,13 @@ function CategoryOption({ id, value, label, count }) {
   return (
     <label
       htmlFor={id}
-      className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-1.5 py-1.5 text-sm text-ink-secondary transition-colors hover:bg-raised/70 hover:text-ink"
+      className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-lg px-1.5 py-2.5 text-sm text-ink-secondary transition-colors hover:bg-raised/70 hover:text-ink"
     >
       <span className="flex min-w-0 items-center gap-2.5">
         <RadioGroupItem id={id} value={value} />
         <span className="truncate">{label}</span>
       </span>
-      <span className="shrink-0 text-[11px] font-medium text-ink-muted tnum">
+      <span className="shrink-0 text-2xs font-medium text-ink-muted tnum">
         {count}
       </span>
     </label>
@@ -101,7 +101,7 @@ function RatingOption({ id, value, label }) {
   return (
     <label
       htmlFor={id}
-      className="flex cursor-pointer items-center gap-2 rounded-lg px-1.5 py-1.5 text-sm text-ink-secondary transition-colors hover:bg-raised/70 hover:text-ink"
+      className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-1.5 py-2.5 text-sm text-ink-secondary transition-colors hover:bg-raised/70 hover:text-ink"
     >
       <RadioGroupItem id={id} value={value} />
       {value === 'all' ? (
@@ -124,9 +124,9 @@ function FilterChip({ label, onRemove }) {
         type="button"
         onClick={onRemove}
         aria-label={`Hapus filter ${label}`}
-        className="rounded-full p-0.5 text-ink-muted transition-colors hover:bg-line hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+        className="rounded-full p-1.5 text-ink-muted transition-colors hover:bg-line hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
       >
-        <X className="h-3 w-3" />
+        <X className="h-4 w-4" />
       </button>
     </span>
   )
@@ -497,7 +497,7 @@ function Catalog() {
           className="py-1"
         />
 
-        <p className="min-h-4 text-[11px] font-medium text-ink-muted tnum">
+        <p className="min-h-4 text-2xs font-medium text-ink-muted tnum">
           {hasRateFilter
             ? `${formatRupiah(sliderValues[0])} sampai ${formatRupiah(sliderValues[1])}`
             : ''}
@@ -505,11 +505,11 @@ function Catalog() {
 
         <div className="grid grid-cols-2 gap-2">
           <label className="space-y-1" htmlFor={`${idPrefix}-rate-min`}>
-            <span className="block text-[11px] font-medium uppercase tracking-wide text-ink-muted">
+            <span className="block text-2xs font-medium uppercase tracking-wide text-ink-muted">
               Minimum
             </span>
             <div className="relative">
-              <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] text-ink-muted">
+              <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-2xs text-ink-muted">
                 Rp
               </span>
               <Input
@@ -523,11 +523,11 @@ function Catalog() {
             </div>
           </label>
           <label className="space-y-1" htmlFor={`${idPrefix}-rate-max`}>
-            <span className="block text-[11px] font-medium uppercase tracking-wide text-ink-muted">
+            <span className="block text-2xs font-medium uppercase tracking-wide text-ink-muted">
               Maksimum
             </span>
             <div className="relative">
-              <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] text-ink-muted">
+              <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-2xs text-ink-muted">
                 Rp
               </span>
               <Input
@@ -570,7 +570,7 @@ function Catalog() {
       <FilterSection title="Ketersediaan" className="pb-1">
         <label
           htmlFor={`${idPrefix}-only-available`}
-          className="flex cursor-pointer items-center gap-2.5 text-sm text-ink-secondary"
+          className="flex min-h-11 cursor-pointer items-center gap-2.5 py-2.5 text-sm text-ink-secondary"
         >
           <Checkbox
             id={`${idPrefix}-only-available`}
@@ -587,7 +587,7 @@ function Catalog() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+    <div className="container-page pb-20">
       <section className="mb-6" data-purpose="mini-hero">
         <div className="relative overflow-hidden rounded-2xl border border-line bg-linear-to-r from-brand-dark via-[#17181c] to-brand-dark px-5 py-5 text-ink sm:px-6 sm:py-6">
           <nav
@@ -602,7 +602,7 @@ function Catalog() {
             </span>
             <span className="font-semibold text-ink">Katalog Armada</span>
           </nav>
-          <h1 className="text-2xl font-black tracking-tight text-ink sm:text-3xl">
+          <h1 className="text-h3 font-extrabold tracking-tight text-ink">
             Katalog Armada
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-ink-secondary">
@@ -611,20 +611,20 @@ function Catalog() {
         </div>
       </section>
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        <aside className="hidden lg:col-span-4 lg:block lg:self-stretch xl:col-span-3">
-          <div className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:overscroll-contain">
+      <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-12">
+        <aside className="hidden md:col-span-4 md:block md:self-stretch xl:col-span-3">
+          <div className="md:sticky md:top-[calc(var(--navbar-height)+1rem)] md:max-h-[calc(100dvh-var(--navbar-height)-2rem)] md:overflow-y-auto md:overscroll-contain">
             <Card className="p-5">{filterPanel(false)}</Card>
           </div>
         </aside>
 
         <div
-          className="min-w-0 scroll-mt-24 lg:col-span-8 xl:col-span-9"
+          className="min-w-0 scroll-mt-24 md:col-span-8 xl:col-span-9"
           ref={resultsRef}
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="min-w-0">
-              <h2 className="truncate text-xl font-black tracking-tight text-ink sm:text-2xl">
+              <h2 className="line-clamp-2 break-words text-h3 font-extrabold tracking-tight text-ink">
                 {toolbarTitle}
               </h2>
               <p className="mt-1 text-sm text-ink-muted tnum">
@@ -636,11 +636,11 @@ function Catalog() {
             <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center">
               <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
                 <SheetTrigger asChild>
-                  <Button variant="secondary" className="lg:hidden">
+                  <Button variant="secondary" className="md:hidden">
                     <SlidersHorizontal className="h-4 w-4" />
                     Filter
                     {activeChips.length > 0 && (
-                      <span className="ml-0.5 inline-flex min-w-5 items-center justify-center rounded-full border border-line bg-card px-1.5 text-[11px] font-semibold text-ink tnum">
+                      <span className="ml-0.5 inline-flex min-w-5 items-center justify-center rounded-full border border-line bg-card px-1.5 text-2xs font-semibold text-ink tnum">
                         {activeChips.length}
                       </span>
                     )}
@@ -674,7 +674,7 @@ function Catalog() {
                 <Select value={sortOrder} onValueChange={(value) => updateParams({ sort: value === DEFAULT_SORT ? null : value })}>
                   <SelectTrigger
                     aria-label="Urutkan kendaraan"
-                    className="w-full min-w-0 sm:w-60"
+                    className="w-full min-w-0 sm:w-64"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -728,7 +728,7 @@ function Catalog() {
               </Card>
             ) : (
               <>
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                   {paginatedVehicles.map((vehicle) => (
                     <VehicleCard key={vehicle.id} vehicle={vehicle} />
                   ))}
@@ -753,7 +753,7 @@ function Catalog() {
                       >
                         Sebelumnya
                       </Button>
-                      <div className="hidden items-center gap-1.5 sm:flex">
+                      <div className="hidden flex-wrap items-center gap-1.5 sm:flex">
                         {Array.from({ length: totalPages }, (_, index) => index + 1).map(
                           (pageNumber) => (
                             <Button
@@ -763,7 +763,7 @@ function Catalog() {
                               onClick={() => goToPage(pageNumber)}
                               aria-label={`Halaman ${pageNumber}`}
                               aria-current={pageNumber === safePage ? 'page' : undefined}
-                              className="h-9 w-9"
+                              className="h-11 w-11"
                             >
                               {pageNumber}
                             </Button>

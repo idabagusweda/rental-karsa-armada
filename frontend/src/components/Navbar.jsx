@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
@@ -159,22 +160,24 @@ function Navbar() {
 
   return (
     <header
-      className="bg-white/95 dark:bg-black/95 w-full border-b border-gray-100 dark:border-zinc-800 sticky top-0 z-50 backdrop-blur-md"
+      className="sticky top-0 z-50 w-full border-b border-line bg-black/95 backdrop-blur-md"
       style={{ minHeight: 'var(--navbar-height)' }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container-page">
         <div className="py-4 sm:py-5">
           <nav className="flex items-center justify-between">
             {/* Brand Logo */}
-            <Link 
-              to="/" 
-              className="flex items-center shrink-0 group" 
+            <Link
+              to="/"
+              className="flex min-w-0 items-center shrink-0 group"
               aria-label="Beranda Rental Karsa"
             >
-              <img 
-                src="/images/logo/rental-karsa-logo.png" 
-                alt="Rental Karsa Logo" 
-                className="h-11 sm:h-12 md:h-14 w-auto transition-transform group-hover:scale-105"
+              <img
+                src="/images/logo/rental-karsa-logo.png"
+                alt="Rental Karsa Logo"
+                width="1732"
+                height="576"
+                className="h-8 w-auto transition-transform group-hover:scale-105 sm:h-11 md:h-14"
               />
             </Link>
 
@@ -184,8 +187,8 @@ function Navbar() {
                 to="/" 
                 className={`transition-colors font-medium text-sm ${
                   location.pathname === '/' && !activeSection
-                    ? 'text-black dark:text-white font-bold' 
-                    : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                    ? 'text-white font-bold' 
+                    : 'text-gray-400 hover:text-white'
                 }`}
               >
                 Beranda
@@ -195,8 +198,8 @@ function Navbar() {
                 className={({ isActive }) => 
                   `transition-colors font-medium text-sm ${
                     isActive 
-                      ? 'text-black dark:text-white font-bold' 
-                      : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                      ? 'text-white font-bold' 
+                      : 'text-gray-400 hover:text-white'
                   }`
                 }
               >
@@ -206,8 +209,8 @@ function Navbar() {
                 to="/#cara-booking" 
                 className={`transition-colors font-medium text-sm ${
                   location.pathname === '/' && activeSection === 'cara-booking'
-                    ? 'text-black dark:text-white font-bold' 
-                    : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                    ? 'text-white font-bold' 
+                    : 'text-gray-400 hover:text-white'
                 }`}
               >
                 Cara Booking
@@ -216,8 +219,8 @@ function Navbar() {
                 to="/#review" 
                 className={`transition-colors font-medium text-sm ${
                   location.pathname === '/' && activeSection === 'review'
-                    ? 'text-black dark:text-white font-bold' 
-                    : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                    ? 'text-white font-bold' 
+                    : 'text-gray-400 hover:text-white'
                 }`}
               >
                 Review
@@ -225,13 +228,13 @@ function Navbar() {
             </div>
 
             {/* Actions: Search, Cart, Sign In / Profile */}
-            <div className="flex items-center space-x-3 sm:space-x-5">
+            <div className="flex items-center space-x-1.5 sm:space-x-3 lg:space-x-5">
               {/* Search Pill (Desktop) */}
               <form 
                 onSubmit={handleSearch} 
                 className={[
-                  "hidden lg:flex items-center bg-gray-100 dark:bg-zinc-800 rounded-full px-3.5 py-1.5 w-44 xl:w-52 border border-transparent",
-                  "focus-within:border-gray-800 dark:focus-within:border-white transition-all"
+                  "hidden items-center rounded-full border border-transparent bg-zinc-800 px-3.5 py-1.5 w-44 xl:w-52 lg:flex",
+                  "transition-all focus-within:border-white"
                 ].join(" ")}
               >
                 <svg className="w-4 h-4 text-gray-400 mr-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -241,7 +244,7 @@ function Navbar() {
                   type="text" 
                   placeholder="Cari kendaraan..." 
                   className={[
-                    "bg-transparent text-xs w-full focus:outline-none border-none p-0 text-gray-800 dark:text-gray-200",
+                    "w-full border-none bg-transparent p-0 text-xs text-gray-200 focus:outline-none",
                     "placeholder:text-gray-400"
                   ].join(' ')}
                   value={searchQuery}
@@ -253,13 +256,13 @@ function Navbar() {
               <Link 
                 to="/cart" 
                 aria-label={`Keranjang${cartItemsCount > 0 ? ` - ${cartItemsCount} item` : ''}`}
-                className="relative p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors"
+                className="relative rounded-lg p-2.5 text-gray-300 transition-colors hover:bg-zinc-800 hover:text-white"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
                 </svg>
                 {cartItemsCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-5 h-5 bg-white text-black text-[10px] font-bold flex items-center justify-center rounded-full border-2 border-black px-1">
+                  <span className="absolute -top-1 -right-1 min-w-5 h-5 bg-white text-black text-3xs font-bold flex items-center justify-center rounded-full border-2 border-black px-1">
                     {cartItemsCount > 99 ? '99+' : cartItemsCount}
                   </span>
                 )}
@@ -275,17 +278,17 @@ function Navbar() {
                     aria-label="Profil Pengguna" 
                     aria-expanded={showUserMenu}
                     onClick={() => setShowUserMenu(!showUserMenu)}
-                    className="w-10 h-10 rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center hover:opacity-90 transition-opacity font-bold text-sm shadow-sm"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-black shadow-sm transition-opacity hover:opacity-90"
                   >
                     {user.name.charAt(0).toUpperCase()}
                   </button>
                   {showUserMenu && (
-                    <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-zinc-900 rounded-2xl shadow-xl border border-gray-100 dark:border-zinc-800 py-2 z-50 animate-fadeIn">
-                      <div className="px-4 py-3 border-b border-gray-100 dark:border-zinc-800">
-                        <p className="text-sm font-bold text-gray-900 dark:text-white truncate">{user.name}</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">{user.email}</p>
+                    <div className="absolute right-0 z-50 mt-2 w-[min(14rem,calc(100vw-2rem))] rounded-2xl border border-line bg-card py-2 shadow-xl animate-fadeIn">
+                      <div className="border-b border-line px-4 py-3">
+                        <p className="truncate text-sm font-bold text-ink">{user.name}</p>
+                        <p className="mt-0.5 truncate text-xs text-ink-muted">{user.email}</p>
                         {user.role === 'admin' && (
-                          <span className="inline-block mt-2 px-2 py-0.5 bg-black/10 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold rounded">
+                          <span className="mt-2 inline-block rounded bg-white/10 px-2 py-0.5 text-3xs font-bold text-white">
                             ADMIN
                           </span>
                         )}
@@ -295,7 +298,7 @@ function Navbar() {
                           <Link 
                             to="/admin" 
                             onClick={() => setShowUserMenu(false)} 
-                            className="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-zinc-800 transition-colors font-medium"
+                            className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-ink-secondary transition-colors hover:bg-raised hover:text-ink"
                           >
                             <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -306,7 +309,7 @@ function Navbar() {
                         <Link 
                           to="/rentals" 
                           onClick={() => setShowUserMenu(false)} 
-                          className="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-zinc-800 transition-colors font-medium"
+                          className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-ink-secondary transition-colors hover:bg-raised hover:text-ink"
                         >
                           <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -314,7 +317,7 @@ function Navbar() {
                           Riwayat Sewa
                         </Link>
                       </div>
-                      <div className="border-t border-gray-100 dark:border-zinc-800 pt-1">
+                      <div className="border-t border-line pt-1">
                         <button 
                           onClick={handleLogout}
                           className="flex items-center gap-3 w-full text-left px-4 py-3 text-sm text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors font-medium"
@@ -332,7 +335,7 @@ function Navbar() {
                 <div className="hidden sm:flex items-center space-x-3">
                   <Link 
                     to="/login" 
-                    className="bg-black dark:bg-white text-white dark:text-black px-5 sm:px-6 py-2 sm:py-2.5 rounded-md hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors font-semibold text-sm shadow-sm inline-flex items-center gap-2"
+                    className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-2 text-sm font-semibold text-black shadow-sm transition-colors hover:bg-gray-200 sm:px-6 sm:py-2.5"
                   >
                     <span>Sign In</span>
                     <ArrowRightIcon className="w-4 h-4" />
@@ -342,7 +345,7 @@ function Navbar() {
 
               {/* Mobile Menu Toggle Button */}
               <button 
-                className="md:hidden p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors"
+                className="rounded-lg p-2.5 text-gray-300 transition-colors hover:bg-zinc-800 hover:text-white md:hidden"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 aria-label="Toggle menu"
                 aria-expanded={isMobileMenuOpen}
@@ -360,25 +363,28 @@ function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Slide Drawer */}
-      {isMobileMenuOpen && (
+      {/* Mobile Slide Drawer — dipindah ke document.body lewat portal.
+          Header memakai backdrop-blur, dan elemen ber-backdrop-filter menjadi
+          containing block baru untuk position:fixed; tanpa portal, drawer
+          terkurung setinggi header sehingga isinya terpotong. */}
+      {isMobileMenuOpen && createPortal(
         <>
           {/* Backdrop */}
           <div 
-            className="fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-40 animate-fadeIn"
+            className="fixed inset-0 z-[60] bg-gray-900/50 backdrop-blur-sm animate-fadeIn"
             onClick={() => setIsMobileMenuOpen(false)}
             aria-hidden="true"
           />
           
           {/* Drawer Panel */}
-          <div className="fixed top-0 right-0 bottom-0 w-70 bg-white dark:bg-zinc-900 shadow-2xl z-50 animate-slideInRight overflow-y-auto">
+          <div className="fixed top-0 right-0 bottom-0 z-[70] w-[min(20rem,calc(100vw-3rem))] overflow-y-auto bg-card shadow-2xl animate-slideInRight">
             <div className="p-6">
               {/* Close Button */}
               <div className="flex items-center justify-between mb-6">
-                <span className="text-lg font-bold text-gray-900 dark:text-white">Menu</span>
+                <span className="text-lg font-bold text-ink">Menu</span>
                 <button 
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-600 dark:text-gray-400 transition-colors"
+                  className="flex h-10 w-10 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-raised hover:text-ink"
                   aria-label="Tutup menu"
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -399,8 +405,8 @@ function Navbar() {
                     value={searchQuery}
                     onChange={(e) => handleSearchChange(e.target.value)}
                     className={[
-                      "w-full h-10 pl-9 pr-4 border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800 text-gray-900 dark:text-white rounded-xl text-sm",
-                      "focus:outline-none focus:border-gray-800 dark:focus:border-white"
+                      "w-full h-10 rounded-xl border border-line bg-raised pl-9 pr-4 text-sm text-ink",
+                      "focus:border-white focus:outline-none"
                     ].join(' ')}
                   />
                 </div>
@@ -413,8 +419,8 @@ function Navbar() {
                   onClick={() => setIsMobileMenuOpen(false)} 
                   className={`block px-4 py-3 rounded-xl font-medium text-sm transition-colors ${
                     location.pathname === '/' && !activeSection
-                      ? 'bg-black/5 dark:bg-white/10 text-black dark:text-white font-bold' 
-                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-zinc-800'
+                      ? 'bg-white/10 text-white font-bold' 
+                      : 'text-ink-secondary hover:bg-raised hover:text-ink'
                   }`}
                 >
                   Beranda
@@ -425,8 +431,8 @@ function Navbar() {
                   className={({ isActive }) => 
                     `block px-4 py-3 rounded-xl font-medium text-sm transition-colors ${
                       isActive 
-                        ? 'bg-black/5 dark:bg-white/10 text-black dark:text-white font-bold' 
-                        : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-zinc-800'
+                        ? 'bg-white/10 text-white font-bold' 
+                        : 'text-ink-secondary hover:bg-raised hover:text-ink'
                     }`
                   }
                 >
@@ -437,8 +443,8 @@ function Navbar() {
                   onClick={() => setIsMobileMenuOpen(false)} 
                   className={`block px-4 py-3 rounded-xl font-medium text-sm transition-colors ${
                     location.pathname === '/' && activeSection === 'cara-booking'
-                      ? 'bg-black/5 dark:bg-white/10 text-black dark:text-white font-bold' 
-                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-zinc-800'
+                      ? 'bg-white/10 text-white font-bold' 
+                      : 'text-ink-secondary hover:bg-raised hover:text-ink'
                   }`}
                 >
                   Cara Booking
@@ -448,8 +454,8 @@ function Navbar() {
                   onClick={() => setIsMobileMenuOpen(false)} 
                   className={`block px-4 py-3 rounded-xl font-medium text-sm transition-colors ${
                     location.pathname === '/' && activeSection === 'review'
-                      ? 'bg-black/5 dark:bg-white/10 text-black dark:text-white font-bold' 
-                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-zinc-800'
+                      ? 'bg-white/10 text-white font-bold' 
+                      : 'text-ink-secondary hover:bg-raised hover:text-ink'
                   }`}
                 >
                   Review
@@ -458,21 +464,21 @@ function Navbar() {
 
               {/* User Section / Auth */}
               {user ? (
-                <div className="pt-6 border-t border-gray-100 dark:border-zinc-800">
-                  <div className="flex items-center gap-3 px-4 py-3 bg-gray-50 dark:bg-zinc-800 rounded-xl mb-3">
-                    <div className="w-10 h-10 rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-bold text-sm shrink-0">
+                <div className="border-t border-line pt-6">
+                  <div className="mb-3 flex items-center gap-3 rounded-xl bg-raised px-4 py-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-black">
                       {user.name.charAt(0).toUpperCase()}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-bold text-gray-900 dark:text-white truncate">{user.name}</p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{user.email}</p>
+                      <p className="truncate text-sm font-bold text-ink">{user.name}</p>
+                      <p className="truncate text-xs text-ink-muted">{user.email}</p>
                     </div>
                   </div>
                   {user.role === 'admin' && (
                     <Link 
                       to="/admin" 
                       onClick={() => setIsMobileMenuOpen(false)} 
-                      className="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-zinc-800 transition-colors mb-1"
+                      className="mb-1 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-ink-secondary transition-colors hover:bg-raised hover:text-ink"
                     >
                       <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -483,7 +489,7 @@ function Navbar() {
                   <Link 
                     to="/rentals" 
                     onClick={() => setIsMobileMenuOpen(false)} 
-                    className="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-zinc-800 transition-colors mb-1"
+                    className="mb-1 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-ink-secondary transition-colors hover:bg-raised hover:text-ink"
                   >
                     <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -501,11 +507,11 @@ function Navbar() {
                   </button>
                 </div>
               ) : (
-                <div className="pt-6 border-t border-gray-100 dark:border-zinc-800 flex flex-col gap-2">
+                <div className="flex flex-col gap-2 border-t border-line pt-6">
                   <Link 
                     to="/login" 
                     onClick={() => setIsMobileMenuOpen(false)} 
-                    className="flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm bg-black dark:bg-white text-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors shadow-sm"
+                    className="flex items-center justify-center gap-2 rounded-xl bg-white py-3 text-sm font-semibold text-black shadow-sm transition-colors hover:bg-gray-200"
                   >
                     <span>Sign In</span>
                     <ArrowRightIcon className="w-4 h-4" />
@@ -513,7 +519,7 @@ function Navbar() {
                   <Link 
                     to="/register" 
                     onClick={() => setIsMobileMenuOpen(false)} 
-                    className="block text-center py-3 rounded-xl font-semibold text-sm border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-zinc-800 transition-colors"
+                    className="block rounded-xl border border-line py-3 text-center text-sm font-semibold text-ink-secondary transition-colors hover:bg-raised hover:text-ink"
                   >
                     Daftar Akun
                   </Link>
@@ -521,7 +527,8 @@ function Navbar() {
               )}
             </div>
           </div>
-        </>
+        </>,
+        document.body,
       )}
     </header>
   )

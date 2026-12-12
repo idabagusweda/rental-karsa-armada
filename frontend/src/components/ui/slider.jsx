@@ -31,7 +31,7 @@ const Slider = React.forwardRef(
           <SliderPrimitive.Thumb
             key={index}
             aria-label={thumbLabels[index] || `Nilai ${index + 1}`}
-            className="block h-4 w-4 rounded-full border-2 border-accent bg-accent shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50"
+            className="block h-5 w-5 rounded-full border-2 border-accent bg-accent shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50"
           />
         ))}
       </SliderPrimitive.Root>

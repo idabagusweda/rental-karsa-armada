@@ -268,7 +268,7 @@ function PageIntro() {
         </span>
         <span className="font-semibold text-ink">Riwayat Sewa</span>
       </nav>
-      <h1 className="mt-3 text-3xl font-black tracking-tight text-ink md:text-4xl">
+      <h1 className="mt-3 text-h1 font-extrabold tracking-tight text-ink">
         Riwayat Sewa
       </h1>
       <p className="mt-2 max-w-xl text-sm text-ink-secondary">
@@ -345,7 +345,7 @@ function ReviewModal({ isOpen, onClose, item, onSuccess }) {
                     onClick={() => setRating(star)}
                     onMouseEnter={() => setHoverRating(star)}
                     onMouseLeave={() => setHoverRating(0)}
-                    className="rounded-md p-1 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="rounded-md p-2 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-1"
                     aria-label={`Beri ${star} bintang`}
                   >
                     <Star
@@ -490,7 +490,7 @@ function AdditionalPaymentModal({
 
           <div>
             <Label>Nominal pembayaran</Label>
-            <p className="rounded-xl border border-line bg-raised px-4 py-3 font-mono text-2xl font-black text-ink tnum">
+            <p className="rounded-xl border border-line bg-raised px-4 py-3 font-mono text-2xl font-extrabold text-ink tnum">
               {formatRupiah(defaultAmount)}
             </p>
           </div>
@@ -619,7 +619,7 @@ function UnitRow({ item, onOpenReview }) {
               </p>
             )}
 
-            <p className="mt-1 text-[13px] text-ink-secondary tnum">
+            <p className="mt-1 text-sm text-ink-secondary tnum">
               {formatTanggalSingkat(item.start_date)} s/d{' '}
               {formatTanggalSingkat(item.end_date)}, {item.total_days} hari
             </p>
@@ -641,7 +641,7 @@ function UnitRow({ item, onOpenReview }) {
             )}
 
             {addons.length > 0 && (
-              <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
+              <p className="mt-1 text-sm leading-relaxed text-ink-muted">
                 Add on:{' '}
                 {addons
                   .map(
@@ -662,11 +662,11 @@ function UnitRow({ item, onOpenReview }) {
 
         <div className="flex items-center justify-between gap-3 sm:min-w-36 sm:flex-col sm:items-end sm:text-right">
           <div>
-            <p className="text-lg font-black text-ink tnum">
+            <p className="text-lg font-extrabold text-ink tnum">
               {formatRupiah(item.subtotal)}
             </p>
             {addonTotal > 0 && (
-              <p className="mt-0.5 text-[11px] leading-4 text-ink-muted tnum">
+              <p className="mt-0.5 text-xs leading-4 text-ink-muted tnum">
                 Sewa {formatRupiah(rentTotal)}
                 <br />
                 Add on {formatRupiah(addonTotal)}
@@ -819,7 +819,7 @@ function CostSummary({ totals, status }) {
 
         <div className="flex items-end justify-between gap-3 border-t border-line pt-2">
           <span className="text-sm font-semibold text-ink">Sisa tagihan</span>
-          <span className="text-2xl font-black leading-none text-ink tnum">
+          <span className="text-2xl font-extrabold leading-none text-ink tnum">
             {formatRupiah(totals.outstanding)}
           </span>
         </div>
@@ -846,7 +846,7 @@ function RentalCard({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs text-ink-muted">Kode booking</p>
-            <p className="mt-0.5 break-all font-mono text-lg font-bold tracking-tight text-ink">
+            <p className="mt-0.5 break-words font-mono text-base font-bold tracking-tight text-ink sm:text-lg">
               {rental.booking_code}
             </p>
             <p className="mt-1 text-xs text-ink-muted">
@@ -864,7 +864,7 @@ function RentalCard({
         </div>
 
         {statusMessage.text && (
-          <div className="rounded-xl bg-raised/60 px-4 py-3 text-sm text-ink-secondary">
+          <div className="break-words rounded-xl bg-raised/60 px-4 py-3 text-sm text-ink-secondary">
             {statusMessage.text}
           </div>
         )}
@@ -955,7 +955,7 @@ function OrderHistorySkeleton() {
           <div className="mt-5 space-y-5">
             {[0, 1].map((row) => (
               <div key={row} className="flex gap-4">
-                <Skeleton className="h-24 w-32 shrink-0 rounded-xl" />
+                <Skeleton className="h-20 w-24 shrink-0 rounded-xl sm:h-24 sm:w-32" />
                 <div className="flex-1 space-y-2">
                   <Skeleton className="h-4 w-48" />
                   <Skeleton className="h-3 w-32" />
@@ -1293,7 +1293,7 @@ export default function OrderHistory() {
             <div
               role="tablist"
               aria-label="Filter status pesanan"
-              className="hide-scrollbar -mb-px flex gap-1 overflow-x-auto border-b border-line"
+              className="scroll-x -mb-px flex gap-1 border-b border-line pb-0.5"
             >
               {TAB_CONFIG.map((tab) => {
                 const active = activeFilter === tab.id;
@@ -1315,7 +1315,7 @@ export default function OrderHistory() {
                     <span>{tab.label}</span>
                     <span
                       className={cn(
-                        'min-w-5 rounded-full border px-1.5 py-0.5 text-[11px] font-semibold tnum',
+                        'min-w-5 rounded-full border px-1.5 py-0.5 text-2xs font-semibold tnum',
                         active
                           ? 'border-line-strong text-ink'
                           : 'border-line text-ink-muted',

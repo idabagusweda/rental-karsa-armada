@@ -437,7 +437,7 @@ export default function PartialReturn() {
           },
         ].map((s) => (
           <Card key={s.label} className="p-4">
-            <p className="text-[12px] text-ink-muted">{s.label}</p>
+            <p className="text-xs text-ink-muted">{s.label}</p>
             <p className={`text-xl font-bold mt-1 tnum ${s.tone}`}>{s.value}</p>
           </Card>
         ))}
@@ -450,13 +450,13 @@ export default function PartialReturn() {
         <TabsList>
           <TabsTrigger value="active">
             {getStatusLabel("rental", "active")}{" "}
-            <span className="rounded-full border border-line px-1.5 text-[11px] font-semibold text-ink-muted tnum">
+            <span className="rounded-full border border-line px-1.5 text-2xs font-semibold text-ink-muted tnum">
               {summary.activeUnits}
             </span>
           </TabsTrigger>
           <TabsTrigger value="history">
             Riwayat{" "}
-            <span className="rounded-full border border-line px-1.5 text-[11px] font-semibold text-ink-muted tnum">
+            <span className="rounded-full border border-line px-1.5 text-2xs font-semibold text-ink-muted tnum">
               {returnHistory.length}
             </span>
           </TabsTrigger>
@@ -481,10 +481,10 @@ export default function PartialReturn() {
                   <Card key={rental.id} className="p-0 overflow-hidden">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-line px-4 py-3">
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="font-mono text-[13px] font-semibold text-ink tnum">
+                        <span className="font-mono text-sm font-semibold text-ink tnum">
                           {rental.booking_code || `#${rental.id}`}
                         </span>
-                        <span className="text-[13px] text-ink-secondary">
+                        <span className="text-sm text-ink-secondary">
                           {rental.user?.name || "-"}
                         </span>
                         <StatusBadge kind="rental" status="active" size="md" />
@@ -515,17 +515,17 @@ export default function PartialReturn() {
                             </div>
                             <div className="min-w-0 flex-1">
                               <p
-                                className="text-[13px] font-semibold text-ink truncate"
+                                className="text-sm font-semibold text-ink truncate"
                                 title={v.name}
                               >
                                 {v.name || `Unit #${item.vehicle_id}`}
                               </p>
-                              <p className="text-[11px] text-ink-muted font-mono tnum">
+                              <p className="text-2xs text-ink-muted font-mono tnum">
                                 {v.license_plate || "-"}
                               </p>
                             </div>
                             <div className="text-right shrink-0">
-                              <p className="text-[11px] text-ink-muted tnum">
+                              <p className="text-2xs text-ink-muted tnum">
                                 {formatTanggalRange(item.start_date, item.end_date)}
                               </p>
                               {late > 0 ? (
@@ -573,7 +573,7 @@ export default function PartialReturn() {
                 ))}
               </div>
             ) : (
-              <Table className="min-w-[900px]">
+              <Table className="min-w-[52rem]">
                 <TableHeader>
                   <TableRow className="hover:bg-transparent">
                     <TableHead className="pl-4">Kode Booking / Pelanggan</TableHead>
@@ -592,25 +592,25 @@ export default function PartialReturn() {
                     return (
                       <TableRow key={ret.id}>
                         <TableCell className="pl-4">
-                          <p className="font-mono text-[12px] font-semibold text-ink tnum whitespace-nowrap">
+                          <p className="font-mono text-xs font-semibold text-ink tnum whitespace-nowrap">
                             {rental.booking_code || `#${ret.rental_item_id}`}
                           </p>
                           <p
-                            className="max-w-40 truncate text-[12px] text-ink-muted"
+                            className="max-w-40 truncate text-xs text-ink-muted"
                             title={rental.user?.name}
                           >
                             {rental.user?.name || "-"}
                           </p>
                         </TableCell>
                         <TableCell>
-                          <p className="text-[13px] font-semibold text-ink">
+                          <p className="text-sm font-semibold text-ink">
                             {vehicle.name || `Unit #${ret.rental_item_id}`}
                           </p>
-                          <p className="text-[11px] text-ink-muted font-mono tnum">
+                          <p className="text-2xs text-ink-muted font-mono tnum">
                             {vehicle.license_plate || "-"}
                           </p>
                         </TableCell>
-                        <TableCell className="text-[13px] text-ink-secondary whitespace-nowrap tnum">
+                        <TableCell className="text-sm text-ink-secondary whitespace-nowrap tnum">
                           {formatTanggalSingkat(ret.return_date)}
                         </TableCell>
                         <TableCell>
@@ -624,7 +624,7 @@ export default function PartialReturn() {
                             <StatusBadge kind="return" status="ontime" />
                           )}
                         </TableCell>
-                        <TableCell className="text-right text-[13px] font-semibold tnum whitespace-nowrap">
+                        <TableCell className="text-right text-sm font-semibold tnum whitespace-nowrap">
                           <span
                             className={
                               Number(ret.fine_amount || 0) > 0
@@ -637,7 +637,7 @@ export default function PartialReturn() {
                         </TableCell>
                         <TableCell className="max-w-56 pr-4">
                           <span
-                            className="block truncate text-[12px] text-ink-muted"
+                            className="block truncate text-xs text-ink-muted"
                             title={ret.damage_notes || ""}
                           >
                             {ret.damage_notes || "Kondisi baik"}

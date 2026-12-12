@@ -45,10 +45,10 @@ function ReviewsSection() {
     <section
       id="review"
       aria-labelledby="review-title"
-      className="scroll-mt-28 py-20 lg:py-24 bg-zinc-950 relative overflow-hidden"
+      className="scroll-mt-28 relative overflow-hidden bg-zinc-950 py-[clamp(3rem,7vw,5rem)]"
     >
-      <div className="max-w-340 mx-auto px-6 relative z-10 mb-10 text-center">
-        <h2 id="review-title" className="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+      <div className="container-page relative z-10 mb-10 text-center">
+        <h2 id="review-title" className="text-h2 font-extrabold tracking-tight text-white">
           Apa Kata Penyewa Kami
         </h2>
       </div>
@@ -74,7 +74,7 @@ function ReviewsSection() {
             return (
               <div
                 key={`${review.id}-${index}`}
-                className={`w-88 pr-6 shrink-0 flex ${isDuplicate ? 'motion-reduce:hidden' : ''}`}
+                className={`flex w-[min(22rem,calc(100vw-3rem))] shrink-0 pr-6 ${isDuplicate ? 'motion-reduce:hidden' : ''}`}
                 aria-hidden={isDuplicate ? 'true' : 'false'}
               >
                 <figure
@@ -98,7 +98,7 @@ function ReviewsSection() {
                         </div>
                       </div>
 
-                      <span className="shrink-0 px-2.5 py-1 bg-zinc-800 border border-zinc-700/80 rounded-full text-[11px] font-medium text-zinc-300 whitespace-nowrap">
+                      <span className="shrink-0 px-2.5 py-1 bg-zinc-800 border border-zinc-700/80 rounded-full text-2xs font-medium text-zinc-300 whitespace-nowrap">
                         {formatCategory(review.vehicle?.category_name)}
                       </span>
                     </div>
@@ -119,7 +119,7 @@ function ReviewsSection() {
                     <span className="text-xs text-zinc-500 font-medium">
                       {formatDate(review.created_at)}
                     </span>
-                    <span className="text-[11px] text-zinc-400 font-medium flex items-center gap-1">
+                    <span className="text-2xs text-zinc-400 font-medium flex items-center gap-1">
                       <svg className="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                       </svg>

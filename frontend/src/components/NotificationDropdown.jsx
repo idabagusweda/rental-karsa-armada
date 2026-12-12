@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
@@ -261,7 +262,7 @@ export default function NotificationDropdown() {
         aria-label={`Notifikasi${unreadCount > 0 ? ` - ${unreadCount} belum dibaca` : ''}`}
         aria-expanded={isOpen}
         onClick={() => setIsOpen((prev) => !prev)}
-        className="relative p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors"
+        className="relative rounded-lg p-2.5 text-gray-300 transition-colors hover:bg-zinc-800 hover:text-white"
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
@@ -273,21 +274,23 @@ export default function NotificationDropdown() {
         </svg>
 
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-5 h-5 bg-danger text-black text-[10px] font-bold flex items-center justify-center rounded-full border-2 border-black px-1 shadow-sm">
+          <span className="absolute -top-1 -right-1 min-w-5 h-5 bg-danger text-black text-3xs font-bold flex items-center justify-center rounded-full border-2 border-black px-1 shadow-sm">
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}
       </button>
 
-      {/* Dropdown Panel */}
-      {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 max-w-[calc(100vw-2rem)] bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-gray-100 dark:border-zinc-800 py-3 z-50 animate-fadeIn">
+      {/* Dropdown Panel — dipindah ke document.body lewat portal.
+          Header navbar memakai backdrop-blur sehingga menjadi containing block
+          untuk position:fixed; tanpa portal, popover ikut terkurung header. */}
+      {isOpen && createPortal(
+        <div className="fixed inset-x-4 top-[calc(var(--navbar-height)+0.25rem)] z-[60] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-line bg-card py-3 shadow-2xl animate-fadeIn sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-96">
           {/* Header */}
-          <div className="px-4 pb-3 border-b border-gray-100 dark:border-zinc-800 flex items-center justify-between">
+          <div className="flex items-center justify-between border-b border-line px-4 pb-3">
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-bold text-gray-900 dark:text-white">Notifikasi</h3>
+              <h3 className="text-sm font-bold text-ink">Notifikasi</h3>
               {unreadCount > 0 && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-danger-soft text-danger border border-danger/30">
+                <span className="px-2 py-0.5 rounded-full text-3xs font-bold bg-danger-soft text-danger border border-danger/30">
                   {unreadCount} baru
                 </span>
               )}
@@ -300,7 +303,7 @@ export default function NotificationDropdown() {
                   onClick={handleMarkAllAsRead}
                   disabled={actionInProgress}
                   title="Tandai semua sudah dibaca"
-                  className="p-1.5 rounded-lg text-gray-500 dark:text-zinc-400 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors text-xs font-medium flex items-center gap-1"
+                  className="flex items-center gap-1 rounded-lg p-1.5 text-xs font-medium text-ink-muted transition-colors hover:bg-raised hover:text-ink sm:p-2"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
@@ -315,7 +318,7 @@ export default function NotificationDropdown() {
                   onClick={handleDeleteAll}
                   disabled={actionInProgress}
                   title="Hapus semua notifikasi"
-                  className="p-1.5 rounded-lg text-gray-400 hover:text-rose-500 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors"
+                  className="rounded-lg p-2 text-ink-muted transition-colors hover:bg-raised hover:text-danger"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -326,14 +329,14 @@ export default function NotificationDropdown() {
           </div>
 
           {/* Filter Tabs */}
-          <div className="px-4 py-2 border-b border-gray-100 dark:border-zinc-800 flex items-center gap-2">
+          <div className="flex items-center gap-2 border-b border-line px-4 py-2">
             <button
               type="button"
               onClick={() => setFilter('all')}
               className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
                 filter === 'all'
-                  ? 'bg-black dark:bg-white text-white dark:text-black shadow-sm'
-                  : 'text-gray-500 dark:text-zinc-400 hover:text-black dark:hover:text-white'
+                  ? 'bg-white text-black shadow-sm'
+                  : 'text-ink-muted hover:text-ink'
               }`}
             >
               Semua ({notifications.length})
@@ -343,8 +346,8 @@ export default function NotificationDropdown() {
               onClick={() => setFilter('unread')}
               className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
                 filter === 'unread'
-                  ? 'bg-black dark:bg-white text-white dark:text-black shadow-sm'
-                  : 'text-gray-500 dark:text-zinc-400 hover:text-black dark:hover:text-white'
+                  ? 'bg-white text-black shadow-sm'
+                  : 'text-ink-muted hover:text-ink'
               }`}
             >
               Belum Dibaca ({unreadCount})
@@ -352,7 +355,7 @@ export default function NotificationDropdown() {
           </div>
 
           {/* Body: Notifications List */}
-          <div className="max-h-84 sm:max-h-96 overflow-y-auto divide-y divide-gray-100 dark:divide-zinc-800/60">
+          <div className="max-h-84 divide-y divide-line overflow-y-auto sm:max-h-96">
             {loading ? (
               <div className="p-8 flex flex-col items-center justify-center text-center">
                 <div className="w-6 h-6 border-2 border-zinc-500 border-t-white rounded-full animate-spin mb-2" />
@@ -360,13 +363,13 @@ export default function NotificationDropdown() {
               </div>
             ) : displayedNotifications.length === 0 ? (
               <div className="p-8 text-center">
-                <div className="w-12 h-12 rounded-2xl bg-gray-100 dark:bg-zinc-800 flex items-center justify-center mx-auto mb-3 text-gray-400 dark:text-zinc-500">
+                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-raised text-ink-muted">
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                   </svg>
                 </div>
-                <p className="text-sm font-semibold text-gray-900 dark:text-white">Tidak ada notifikasi</p>
-                <p className="text-xs text-gray-500 dark:text-zinc-400 mt-1 max-w-xs mx-auto">
+                <p className="text-sm font-semibold text-ink">Tidak ada notifikasi</p>
+                <p className="mx-auto mt-1 max-w-xs text-xs text-ink-muted">
                   {filter === 'unread'
                     ? 'Semua notifikasi sudah kamu baca.'
                     : 'Pembaruan rental dan pembayaran akan tampil di sini.'}
@@ -384,7 +387,7 @@ export default function NotificationDropdown() {
                     className={`w-full text-left p-3.5 transition-colors flex items-start gap-3 relative group cursor-pointer ${
                       isUnread
                         ? 'bg-raised/70 hover:bg-raised'
-                        : 'hover:bg-gray-50 dark:hover:bg-zinc-800/30'
+                        : 'hover:bg-raised/50'
                     }`}
                   >
                     {/* Category Icon */}
@@ -397,11 +400,11 @@ export default function NotificationDropdown() {
                     {/* Content */}
                     <div className="flex-1 min-w-0 pr-6">
                       <div className="flex items-center gap-1.5 mb-0.5">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
+                        <span className="text-3xs font-bold uppercase tracking-wider text-ink-muted">
                           {categoryConfig.label}
                         </span>
-                        <span className="text-gray-300 dark:text-zinc-600 text-[10px]">•</span>
-                        <span className="text-[10px] text-gray-500 dark:text-zinc-400 font-mono">
+                        <span className="text-3xs text-line-strong">•</span>
+                        <span className="font-mono text-3xs text-ink-muted">
                           {formatTimeAgo(notif.created_at)}
                         </span>
                       </div>
@@ -409,14 +412,14 @@ export default function NotificationDropdown() {
                       <h4
                         className={`text-xs leading-snug line-clamp-1 ${
                           isUnread
-                            ? 'font-bold text-gray-950 dark:text-white'
-                            : 'font-medium text-gray-700 dark:text-zinc-300'
+                            ? 'font-bold text-ink'
+                            : 'font-medium text-ink-secondary'
                         }`}
                       >
                         {notif.title}
                       </h4>
 
-                      <p className="text-xs text-gray-600 dark:text-zinc-400 line-clamp-2 mt-1 leading-relaxed">
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-secondary">
                         {notif.message}
                       </p>
                     </div>
@@ -433,7 +436,7 @@ export default function NotificationDropdown() {
                         type="button"
                         onClick={(e) => handleDelete(e, notif.id)}
                         title="Hapus notifikasi"
-                        className="w-6 h-6 rounded-md hover:bg-gray-200 dark:hover:bg-zinc-700 text-gray-400 hover:text-rose-500 transition-all opacity-0 group-hover:opacity-100 flex items-center justify-center"
+                        className="flex h-7 w-7 items-center justify-center rounded-md text-ink-muted opacity-0 transition-all hover:bg-raised hover:text-danger group-hover:opacity-100 sm:h-6 sm:w-6"
                       >
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -445,7 +448,8 @@ export default function NotificationDropdown() {
               })
             )}
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
 
       {/* Konfirmasi hapus semua notifikasi (pengganti window.confirm) */}

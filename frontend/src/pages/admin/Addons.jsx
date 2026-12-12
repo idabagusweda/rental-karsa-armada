@@ -214,7 +214,7 @@ export default function AdminAddons() {
         <div className="flex items-center justify-between border-b border-line px-4 py-3.5">
           <div>
             <h2 className="text-sm font-semibold text-ink">Daftar Add-on</h2>
-            <p className="text-[12px] text-ink-muted mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               {addons.length} data katalog
             </p>
           </div>
@@ -249,7 +249,7 @@ export default function AdminAddons() {
             }
           />
         ) : (
-          <Table className="min-w-[860px]">
+          <Table className="min-w-[52rem]">
             <TableHeader>
               <TableRow className="hover:bg-transparent">
                 <TableHead className="pl-4">Add-on</TableHead>
@@ -266,14 +266,14 @@ export default function AdminAddons() {
                 <TableRow key={addon.id}>
                   <TableCell className="pl-4 max-w-md">
                     <p className="font-semibold text-ink">{addon.name}</p>
-                    <p className="mt-0.5 text-[12px] text-ink-muted line-clamp-2">
+                    <p className="mt-0.5 text-xs text-ink-muted line-clamp-2">
                       {addon.description || "Tidak ada deskripsi."}
                     </p>
                   </TableCell>
-                  <TableCell className="whitespace-nowrap text-[13px] font-semibold text-ink tnum">
+                  <TableCell className="whitespace-nowrap text-sm font-semibold text-ink tnum">
                     {formatRupiah(addon.price)}
                   </TableCell>
-                  <TableCell className="whitespace-nowrap text-[13px] text-ink-secondary">
+                  <TableCell className="whitespace-nowrap text-sm text-ink-secondary">
                     {addon.price_type === "per_day" ? "Per hari" : "Sekali sewa"}
                   </TableCell>
                   <TableCell>
@@ -396,7 +396,7 @@ export default function AdminAddons() {
                 placeholder="Penjelasan singkat layanan tambahan"
               />
             </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="mb-2 block text-sm font-semibold text-ink-secondary">
                   Harga (Rp)

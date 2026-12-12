@@ -77,7 +77,7 @@ export function EmptyState({
       />
       <p className="text-sm font-semibold text-ink-secondary">{title}</p>
       {description && (
-        <p className="text-[13px] text-ink-muted mt-1 max-w-md mx-auto">
+        <p className="text-sm text-ink-muted mt-1 max-w-md mx-auto">
           {description}
         </p>
       )}

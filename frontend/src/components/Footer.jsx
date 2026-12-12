@@ -31,7 +31,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-auto bg-zinc-900 border-t border-zinc-800">
-      <div className="max-w-340 mx-auto px-4 md:px-8 py-12 lg:py-16">
+      <div className="container-page py-12 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           {/* About / Brand */}
           <div>
@@ -40,10 +40,12 @@ export default function Footer() {
               className="inline-flex items-center mb-4 outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-zinc-900 rounded" 
               aria-label="Rental Karsa - Beranda"
             >
-              <img 
-                src="/images/logo/rental-karsa-logo.png" 
-                alt="Rental Karsa Logo" 
-                className="h-16 md:h-18 w-auto"
+              <img
+                src="/images/logo/rental-karsa-logo.png"
+                alt="Rental Karsa Logo"
+                width="1732"
+                height="576"
+                className="h-14 w-auto sm:h-16"
               />
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-6">
@@ -135,7 +137,7 @@ export default function Footer() {
                 </svg>
                 <a 
                   href="mailto:info@rentalkarsa.com" 
-                  className="text-sm font-medium text-gray-400 hover:text-white transition-colors"
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-gray-400 transition-colors hover:text-white"
                 >
                   info@rentalkarsa.com
                 </a>
@@ -146,7 +148,7 @@ export default function Footer() {
                 </svg>
                 <a 
                   href="tel:+6281234567890" 
-                  className="text-sm font-medium text-gray-400 hover:text-white transition-colors"
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-gray-400 transition-colors hover:text-white"
                 >
                   +62 812-3456-7890
                 </a>

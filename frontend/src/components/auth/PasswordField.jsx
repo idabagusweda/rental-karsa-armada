@@ -19,7 +19,7 @@ export default function PasswordField({
       </label>
       <div className="relative">
         <input 
-          className={`w-full pl-4 pr-11 py-3 rounded-xl border bg-zinc-800 text-white text-sm focus:outline-none transition-all placeholder:text-gray-400 ${
+          className={`w-full pl-4 pr-12 py-3 rounded-xl border bg-zinc-800 text-white text-sm focus:outline-none transition-all placeholder:text-gray-400 ${
             error
               ? 'border-red-500 focus:border-red-400 focus:ring-2 focus:ring-red-500/20'
               : 'border-zinc-700 focus:border-zinc-300 focus:ring-2 focus:ring-white/20'
@@ -37,7 +37,7 @@ export default function PasswordField({
         />
         <button 
           aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
-          className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-500 hover:text-gray-300 focus:outline-none" 
+          className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-gray-500 hover:text-gray-300 focus:outline-none" 
           type="button"
           onClick={() => setShowPassword(!showPassword)}
         >

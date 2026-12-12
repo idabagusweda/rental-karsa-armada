@@ -7,7 +7,7 @@ export default function QuantitySelector({ quantity = 0, onChange, disabled = fa
         type="button"
         onClick={() => onChange(Math.max(0, value - 1))}
         disabled={disabled || value <= 0}
-        className="w-9 h-9 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-lg font-bold transition-colors hover:bg-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed"
+        className="h-10 w-10 rounded-lg border border-zinc-700 bg-zinc-900 text-lg font-bold text-white transition-colors hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-40 sm:h-9 sm:w-9"
         aria-label={`Kurangi ${label}`}
       >
         −
@@ -19,7 +19,7 @@ export default function QuantitySelector({ quantity = 0, onChange, disabled = fa
         type="button"
         onClick={() => onChange(Math.min(max, value + 1))}
         disabled={disabled || value >= max}
-        className="w-9 h-9 rounded-lg border border-zinc-700 bg-zinc-900 text-white text-lg font-bold transition-colors hover:bg-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed"
+        className="h-10 w-10 rounded-lg border border-zinc-700 bg-zinc-900 text-lg font-bold text-white transition-colors hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-40 sm:h-9 sm:w-9"
         aria-label={`Tambah ${label}`}
       >
         +
