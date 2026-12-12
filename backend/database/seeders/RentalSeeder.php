@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
 
 class RentalSeeder extends Seeder
 {
@@ -19,7 +19,7 @@ class RentalSeeder extends Seeder
                 'status' => 'completed',
                 'notes' => 'Sewa liburan keluarga',
                 'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
+                'updated_at' => Carbon::now(),
             ],
             [
                 'id' => 2,
@@ -29,7 +29,7 @@ class RentalSeeder extends Seeder
                 'status' => 'completed',
                 'notes' => 'Sewa keliling kota',
                 'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
+                'updated_at' => Carbon::now(),
             ],
             [
                 'id' => 3,
@@ -39,7 +39,7 @@ class RentalSeeder extends Seeder
                 'status' => 'completed',
                 'notes' => 'Sewa perjalanan luar kota',
                 'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
+                'updated_at' => Carbon::now(),
             ],
             [
                 'id' => 4,
@@ -49,7 +49,7 @@ class RentalSeeder extends Seeder
                 'status' => 'completed',
                 'notes' => 'Sewa mudik singkat',
                 'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
+                'updated_at' => Carbon::now(),
             ],
             [
                 'id' => 5,
@@ -59,7 +59,7 @@ class RentalSeeder extends Seeder
                 'status' => 'completed',
                 'notes' => 'Sewa operasional bisnis',
                 'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
+                'updated_at' => Carbon::now(),
             ],
         ]);
     }

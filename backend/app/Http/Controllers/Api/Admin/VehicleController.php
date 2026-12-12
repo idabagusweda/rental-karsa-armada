@@ -71,7 +71,7 @@ class VehicleController extends Controller
             ->exists();
 
         if ($inUse) {
-        return response()->json([
+            return response()->json([
                 'message' => 'Kendaraan tidak dapat dihapus karena masih memiliki pesanan aktif atau menunggu.',
             ], 422);
         }

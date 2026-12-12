@@ -19,10 +19,10 @@ class ReviewService
             })
             ->first();
 
-        if (!$rentalItem) {
+        if (! $rentalItem) {
             throw ValidationException::withMessages([
                 'rental_item_id' => [
-                    'Data rental tidak ditemukan atau bukan milik user yang sedang login.'
+                    'Data rental tidak ditemukan atau bukan milik user yang sedang login.',
                 ],
             ]);
         }
@@ -30,7 +30,7 @@ class ReviewService
         if ($rentalItem->status !== 'returned') {
             throw ValidationException::withMessages([
                 'rental_item_id' => [
-                    'Review hanya dapat dibuat setelah kendaraan dikembalikan.'
+                    'Review hanya dapat dibuat setelah kendaraan dikembalikan.',
                 ],
             ]);
         }
@@ -42,7 +42,7 @@ class ReviewService
         if ($alreadyReviewed) {
             throw ValidationException::withMessages([
                 'rental_item_id' => [
-                    'Rental item ini sudah memiliki review.'
+                    'Rental item ini sudah memiliki review.',
                 ],
             ]);
         }

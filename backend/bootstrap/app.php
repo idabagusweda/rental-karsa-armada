@@ -1,10 +1,15 @@
 <?php
 
+use App\Http\Middleware\IsAdmin;
 use App\Http\Middleware\SecurityHeaders;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Auth\AuthenticationException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -20,7 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(SecurityHeaders::class);
 
         $middleware->alias([
-            'is_admin' => \App\Http\Middleware\IsAdmin::class,
+            'is_admin' => IsAdmin::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
@@ -38,16 +43,16 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             $status = match (true) {
-                $exception instanceof \Illuminate\Validation\ValidationException => $exception->status,
-                $exception instanceof \Illuminate\Auth\AuthenticationException => 401,
-                $exception instanceof \Illuminate\Auth\Access\AuthorizationException => 403,
-                $exception instanceof \Illuminate\Database\Eloquent\ModelNotFoundException => 404,
+                $exception instanceof ValidationException => $exception->status,
+                $exception instanceof AuthenticationException => 401,
+                $exception instanceof AuthorizationException => 403,
+                $exception instanceof ModelNotFoundException => 404,
                 $exception instanceof HttpExceptionInterface => $exception->getStatusCode(),
                 default => 500,
             };
 
             $message = match (true) {
-                $exception instanceof \Illuminate\Validation\ValidationException => $exception->getMessage(),
+                $exception instanceof ValidationException => $exception->getMessage(),
                 $status === 404 => 'Data yang diminta tidak ditemukan.',
                 $status === 403 => 'Anda tidak memiliki akses untuk tindakan ini.',
                 $status === 401 => 'Sesi Anda telah berakhir. Silakan login kembali.',
@@ -59,7 +64,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
             $payload = ['message' => $message];
 
-            if ($exception instanceof \Illuminate\Validation\ValidationException) {
+            if ($exception instanceof ValidationException) {
                 $payload['errors'] = $exception->errors();
             }
 

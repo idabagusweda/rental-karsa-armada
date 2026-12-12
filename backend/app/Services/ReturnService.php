@@ -83,7 +83,7 @@ class ReturnService
                 ->where('status', '!=', 'returned')
                 ->exists();
 
-            if (!$remainingItems) {
+            if (! $remainingItems) {
                 $rental->update([
                     'status' => 'completed',
                 ]);

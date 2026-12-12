@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Rental;
+use App\Models\ReturnModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -71,7 +72,7 @@ class SeedConsistencyTest extends TestCase
     {
         $this->seed();
 
-        $returns = \App\Models\ReturnModel::with('rentalItem.vehicle')->get();
+        $returns = ReturnModel::with('rentalItem.vehicle')->get();
 
         $this->assertNotEmpty($returns);
 

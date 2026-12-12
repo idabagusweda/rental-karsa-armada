@@ -1,25 +1,22 @@
 <?php
 
-use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\GoogleAuthController;
-use App\Http\Controllers\Api\PaymentController;
-use App\Http\Controllers\Api\RentalController;
-use App\Http\Controllers\Api\InvoiceController;
-use App\Http\Controllers\Api\VehicleController;
-use App\Http\Controllers\Api\CategoryController;
-use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\AddonController;
-
+use App\Http\Controllers\Api\Admin\AddonController as AdminAddonController;
 use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController;
-use App\Http\Controllers\Api\Admin\VehicleController as AdminVehicleController;
 use App\Http\Controllers\Api\Admin\PaymentController as AdminPaymentController;
 use App\Http\Controllers\Api\Admin\RentalController as AdminRentalController;
 use App\Http\Controllers\Api\Admin\ReturnController as AdminReturnController;
-use App\Http\Controllers\Api\Admin\AddonController as AdminAddonController;
-
+use App\Http\Controllers\Api\Admin\VehicleController as AdminVehicleController;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\GoogleAuthController;
+use App\Http\Controllers\Api\InvoiceController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\PasswordResetController;
-
+use App\Http\Controllers\Api\PaymentController;
+use App\Http\Controllers\Api\RentalController;
+use App\Http\Controllers\Api\ReviewController;
+use App\Http\Controllers\Api\VehicleController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
@@ -64,21 +61,20 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/reviews', [ReviewController::class, 'store'])->middleware('throttle:review-submit');
 
-    Route::get('/notifications/unread-count', [NotificationController::class,'unreadCount',]);
+    Route::get('/notifications/unread-count', [NotificationController::class, 'unreadCount']);
 
-    Route::get('/notifications', [NotificationController::class,'index',]);
+    Route::get('/notifications', [NotificationController::class, 'index']);
 
-    Route::delete('/notifications', [NotificationController::class,'destroyAll',]);
+    Route::delete('/notifications', [NotificationController::class, 'destroyAll']);
 
-    Route::patch('/notifications/read-all', [NotificationController::class,'markAllAsRead',]);
+    Route::patch('/notifications/read-all', [NotificationController::class, 'markAllAsRead']);
 
-    Route::get('/notifications/{id}', [NotificationController::class,'show',]);
+    Route::get('/notifications/{id}', [NotificationController::class, 'show']);
 
-    Route::patch('/notifications/{id}/read', [NotificationController::class,'markAsRead',]);
+    Route::patch('/notifications/{id}/read', [NotificationController::class, 'markAsRead']);
 
-    Route::delete('/notifications/{id}', [NotificationController::class,'destroy',]);
+    Route::delete('/notifications/{id}', [NotificationController::class, 'destroy']);
 });
-
 
 Route::middleware(['auth:sanctum', 'is_admin'])->prefix('admin')->group(function () {
     Route::apiResource('categories', AdminCategoryController::class)->except(['show']);

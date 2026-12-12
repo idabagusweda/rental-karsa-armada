@@ -36,7 +36,7 @@ class RentalAddonSeeder extends Seeder
                     ->where('is_active', true)
                     ->first();
 
-                if (!$masterAddon) {
+                if (! $masterAddon) {
                     continue;
                 }
 

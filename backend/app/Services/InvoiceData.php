@@ -172,7 +172,7 @@ class InvoiceData
 
     private function date($value): string
     {
-        if (!$value) {
+        if (! $value) {
             return '-';
         }
 

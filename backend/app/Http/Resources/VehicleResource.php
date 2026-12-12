@@ -22,7 +22,7 @@ class VehicleResource extends JsonResource
             'image_url' => $this->image_url
                 ? (preg_match('#^(https?:)?//#i', $this->image_url)
                     ? $this->image_url
-                    : asset('storage/' . $this->image_url))
+                    : asset('storage/'.$this->image_url))
                 : null,
 
             'reviews_avg_rating' => $this->reviews_avg_rating !== null
