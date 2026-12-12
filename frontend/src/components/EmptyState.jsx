@@ -60,7 +60,7 @@ export default function EmptyState({
       </div>
       
       {title && (
-        <h2 className="text-2xl font-black text-white mb-2">{title}</h2>
+        <h2 className="text-2xl font-extrabold text-white mb-2">{title}</h2>
       )}
       
       {message && (

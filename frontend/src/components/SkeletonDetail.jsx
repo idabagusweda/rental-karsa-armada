@@ -1,6 +1,6 @@
 export default function SkeletonDetail() {
   return (
-    <div className="max-w-340 mx-auto px-4 md:px-8 py-12 animate-pulse">
+    <div className="container-page animate-pulse py-12">
       <div className="h-6 bg-zinc-800 rounded w-48 mb-6"></div>
       <div className="h-10 bg-zinc-800 rounded w-1/3 mb-2"></div>
       <div className="h-6 bg-zinc-800 rounded w-1/4 mb-12"></div>

@@ -453,7 +453,7 @@ export default function PaymentVerification() {
 
       <Card className="overflow-hidden p-0">
         <div className="flex flex-col gap-3 border-b border-line p-4 xl:flex-row xl:items-center xl:justify-between">
-          <p className="text-[13px] text-ink-muted">
+          <p className="text-sm text-ink-muted">
             Verifikasi DP mengubah status pesanan menjadi Disetujui.
           </p>
 
@@ -468,7 +468,7 @@ export default function PaymentVerification() {
                 <TabsTrigger key={key} value={key} className="gap-1.5">
                   {key === "all" ? "Semua" : getStatusLabel("payment", key)}
                   <span
-                    className={`min-w-5 rounded-full border px-1.5 text-center text-[11px] font-semibold tnum ${
+                    className={`min-w-5 rounded-full border px-1.5 text-center text-2xs font-semibold tnum ${
                       filterStatus === key
                         ? "border-line-strong text-ink"
                         : "border-line text-ink-muted"
@@ -489,7 +489,7 @@ export default function PaymentVerification() {
             ))}
           </div>
         ) : (
-          <Table className="min-w-[880px]">
+          <Table className="min-w-[52rem]">
             <TableHeader>
               <TableRow className="hover:bg-transparent">
                 <TableHead className="pl-4 w-16">Bukti</TableHead>
@@ -537,30 +537,30 @@ export default function PaymentVerification() {
                       </button>
                     </TableCell>
                     <TableCell>
-                      <p className="font-mono text-[12px] font-semibold text-ink tnum whitespace-nowrap">
+                      <p className="font-mono text-xs font-semibold text-ink tnum whitespace-nowrap">
                         {bookingCode}
                       </p>
                       <p
-                        className="mt-0.5 max-w-44 truncate text-[12px] text-ink-muted"
+                        className="mt-0.5 max-w-44 truncate text-xs text-ink-muted"
                         title={customerName}
                       >
                         {customerName}
                       </p>
                     </TableCell>
                     <TableCell className="px-3 whitespace-nowrap">
-                      <span className="text-[13px] text-ink-secondary">
+                      <span className="text-sm text-ink-secondary">
                         {paymentTypeLabels[payment.payment_type] ||
                           payment.payment_type}
                       </span>
-                      <span className="block text-[11px] uppercase text-ink-muted font-mono">
+                      <span className="block text-2xs uppercase text-ink-muted font-mono">
                         {payment.payment_method}
                       </span>
                     </TableCell>
-                    <TableCell className="hidden xl:table-cell px-3 text-[12px] text-ink-muted whitespace-nowrap tnum">
+                    <TableCell className="hidden xl:table-cell px-3 text-xs text-ink-muted whitespace-nowrap tnum">
                       {formatTanggalWaktu(payment.created_at)}
                     </TableCell>
                     <TableCell className="px-3 text-right whitespace-nowrap">
-                      <span className="block text-[13px] font-semibold text-ink tnum">
+                      <span className="block text-sm font-semibold text-ink tnum">
                         {formatRupiah(payment.amount)}
                       </span>
                     </TableCell>
@@ -595,7 +595,7 @@ export default function PaymentVerification() {
             <p className="text-sm font-semibold text-ink-secondary">
               Tidak ada pembayaran pada filter ini
             </p>
-            <p className="text-[13px] text-ink-muted mt-1">
+            <p className="text-sm text-ink-muted mt-1">
               Pilih tab Semua untuk melihat seluruh riwayat pembayaran.
             </p>
           </div>

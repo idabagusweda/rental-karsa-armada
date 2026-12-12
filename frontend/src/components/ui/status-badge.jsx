@@ -22,7 +22,7 @@ export default function StatusBadge({
       tone={tone || entry.tone || "neutral"}
       className={cn(
         "shrink-0",
-        size === "md" ? "px-3 py-1 text-[13px]" : "text-xs",
+        size === "md" ? "px-3 py-1 text-sm" : "text-xs",
         className,
       )}
       {...props}

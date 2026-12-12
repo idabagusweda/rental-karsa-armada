@@ -81,7 +81,7 @@ function SidebarBody({ collapsed, onToggleCollapse, onNavigate }) {
         aria-label="Navigasi Admin"
       >
         {!collapsed && (
-          <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+          <p className="px-3 pb-2 text-2xs font-semibold uppercase tracking-wider text-ink-muted">
             Menu Utama
           </p>
         )}

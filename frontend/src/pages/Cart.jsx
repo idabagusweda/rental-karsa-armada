@@ -256,7 +256,7 @@ export default function Cart() {
 
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-3xl font-black tracking-tight text-white">Keranjang Sewa</h1>
+            <h1 className="text-h1 font-extrabold tracking-tight text-white">Keranjang Sewa</h1>
             <p className="mt-1 font-medium text-ink-muted">
               {items.length} kendaraan di keranjang.
             </p>
@@ -285,8 +285,8 @@ export default function Cart() {
           </AlertDialog>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
-          <div className="flex flex-col gap-4 lg:col-span-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+          <div className="flex flex-col gap-4 md:col-span-2">
             {validating && (
               <div className="flex items-center gap-2 rounded-xl border border-line bg-card px-4 py-3 text-sm text-ink-secondary" role="status">
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-ink-muted border-t-transparent" aria-hidden="true" />
@@ -320,7 +320,7 @@ export default function Cart() {
 
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-start justify-between gap-2">
-                      <h2 className={`min-w-0 text-base font-black leading-snug sm:text-lg ${isInvalid ? 'text-ink-muted line-through' : 'text-white'}`}>
+                      <h2 className={`min-w-0 text-base font-extrabold leading-snug sm:text-lg ${isInvalid ? 'text-ink-muted line-through' : 'text-white'}`}>
                         {merged.name}
                       </h2>
                       <Tooltip>
@@ -350,9 +350,9 @@ export default function Cart() {
                       </p>
                     )}
 
-                    <div className="mt-auto flex items-end justify-between gap-3 pt-2">
+                    <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-2">
                       <div className="min-w-0">
-                        <p className="whitespace-nowrap text-xs text-ink-secondary tnum sm:text-sm">
+                        <p className="text-xs text-ink-secondary tnum sm:whitespace-nowrap sm:text-sm">
                           {formatRupiah(line.dailyRate)} x {line.days} hari
                         </p>
                         {priceChanged && !isInvalid && (
@@ -360,8 +360,8 @@ export default function Cart() {
                         )}
                       </div>
                       <div className="shrink-0 text-right">
-                        <span className="block text-[10px] font-bold uppercase tracking-wider text-ink-muted">Subtotal sewa</span>
-                        <span className={`block text-base font-black tnum sm:text-lg ${isInvalid ? 'text-ink-muted line-through' : 'text-white'}`}>
+                        <span className="block text-3xs font-bold uppercase tracking-wider text-ink-muted">Subtotal sewa</span>
+                        <span className={`block text-base font-extrabold tnum sm:text-lg ${isInvalid ? 'text-ink-muted line-through' : 'text-white'}`}>
                           {formatRupiah(line.rentalSubtotal)}
                         </span>
                       </div>
@@ -373,7 +373,7 @@ export default function Cart() {
                         onClick={() => toggleAddonPanel(item.cart_item_id)}
                         aria-expanded={isAddonOpen}
                         aria-controls={`addons-${item.cart_item_id}`}
-                        className="flex min-h-9 w-full items-center justify-between gap-3 rounded-lg text-left text-xs text-ink-secondary transition-colors hover:text-ink sm:text-sm"
+                        className="flex min-h-11 sm:min-h-9 w-full items-center justify-between gap-3 rounded-lg text-left text-xs text-ink-secondary transition-colors hover:text-ink sm:text-sm"
                       >
                         <span className="font-semibold">
                           {selectedAddons.length > 0
@@ -400,7 +400,7 @@ export default function Cart() {
                               <button
                                 type="button"
                                 onClick={() => setAddonsReload(value => value + 1)}
-                                className="min-h-9 rounded-lg border border-line px-3 text-xs font-semibold text-ink"
+                                className="min-h-11 sm:min-h-9 rounded-lg border border-line px-3 text-xs font-semibold text-ink"
                               >
                                 Coba lagi
                               </button>
@@ -445,7 +445,7 @@ export default function Cart() {
                               <button
                                 type="button"
                                 onClick={() => removeUnavailableAddon(item, addon)}
-                                className="min-h-9 shrink-0 rounded-lg px-2 text-xs font-bold text-white underline underline-offset-2"
+                                className="min-h-11 sm:min-h-9 shrink-0 rounded-lg px-2 text-xs font-bold text-white underline underline-offset-2"
                               >
                                 Hapus
                               </button>
@@ -460,7 +460,7 @@ export default function Cart() {
             })}
           </div>
 
-          <div className="lg:col-span-1">
+          <div className="md:col-span-1">
             <OrderSummary
               lines={lines}
               summary={summary}

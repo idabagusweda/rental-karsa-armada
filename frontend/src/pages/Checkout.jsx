@@ -390,12 +390,12 @@ export default function Checkout() {
       <PageContainer className="py-10">
         <div className="mb-6 h-5 w-56 animate-pulse rounded bg-raised" />
         <div className="mb-8 h-10 w-1/3 animate-pulse rounded bg-raised" />
-        <div className="flex flex-col gap-8 lg:flex-row">
-          <div className="w-full space-y-6 lg:w-2/3">
+        <div className="flex flex-col gap-8 md:flex-row">
+          <div className="w-full space-y-6 md:w-2/3">
             <div className="h-64 animate-pulse rounded-3xl bg-card" />
             <div className="h-80 animate-pulse rounded-3xl bg-card" />
           </div>
-          <div className="w-full lg:w-1/3">
+          <div className="w-full md:w-1/3">
             <div className="h-96 animate-pulse rounded-3xl bg-card" />
           </div>
         </div>
@@ -411,12 +411,12 @@ export default function Checkout() {
         {!pendingPayment && (
           <Link
             to="/cart"
-            className="inline-flex min-h-9 items-center text-sm font-semibold text-ink-muted transition-colors hover:text-ink"
+            className="inline-flex min-h-11 sm:min-h-9 items-center text-sm font-semibold text-ink-muted transition-colors hover:text-ink"
           >
             Kembali ke keranjang
           </Link>
         )}
-        <h1 className="mt-2 text-3xl font-black tracking-tight text-white">
+        <h1 className="mt-2 text-h1 font-extrabold tracking-tight text-white">
           {pendingPayment ? 'Pembayaran DP' : 'Checkout'}
         </h1>
         <p className="mt-1 font-medium text-ink-muted">
@@ -437,7 +437,7 @@ export default function Checkout() {
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <Link
               to="/rentals"
-              className="inline-flex min-h-9 items-center rounded-lg bg-white px-3 text-sm font-semibold text-black"
+              className="inline-flex min-h-11 sm:min-h-9 items-center rounded-lg bg-white px-3 text-sm font-semibold text-black"
             >
               Riwayat Sewa
             </Link>
@@ -445,7 +445,7 @@ export default function Checkout() {
               type="button"
               onClick={handleCancelOrder}
               disabled={loading}
-              className="min-h-9 rounded-lg px-3 text-sm font-semibold text-ink-secondary underline underline-offset-2 transition-colors hover:text-white disabled:opacity-50"
+              className="min-h-11 sm:min-h-9 rounded-lg px-3 text-sm font-semibold text-ink-secondary underline underline-offset-2 transition-colors hover:text-white disabled:opacity-50"
             >
               Batalkan Pesanan
             </button>
@@ -466,14 +466,14 @@ export default function Checkout() {
         </div>
       )}
 
-      <form onSubmit={handleCheckout} className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
-        <div className="flex flex-col gap-6 lg:col-span-2">
+      <form onSubmit={handleCheckout} className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+        <div className="flex flex-col gap-6 md:col-span-2">
           <section className="rounded-3xl border border-line bg-card p-5 md:p-6">
             <h2 className="text-xl font-bold text-white">Metode Pembayaran</h2>
             <RadioGroup
               value={paymentMethod}
               onValueChange={setPaymentMethod}
-              className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3"
+              className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3"
               aria-label="Metode pembayaran DP"
             >
               {PAYMENT_METHODS.map(method => {
@@ -521,12 +521,12 @@ export default function Checkout() {
                 <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                   DP dibayar sekarang (30%)
                 </p>
-                <p className="mt-1 text-3xl font-black text-white tnum">{formatRupiah(summary.dp)}</p>
+                <p className="mt-1 text-3xl font-extrabold text-white tnum">{formatRupiah(summary.dp)}</p>
               </div>
               <button
                 type="button"
                 onClick={handleCopyAmount}
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-line-strong px-3 text-sm font-semibold text-ink transition-colors hover:bg-raised"
+                className="inline-flex min-h-11 sm:min-h-10 items-center gap-2 rounded-xl border border-line-strong px-3 text-sm font-semibold text-ink transition-colors hover:bg-raised"
               >
                 {copiedAmount ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
                 {copiedAmount ? 'Tersalin' : 'Salin nominal'}
@@ -551,7 +551,7 @@ export default function Checkout() {
                       <button
                         type="button"
                         onClick={() => copyText(bank.accountNumber, `Nomor rekening ${bank.bank} disalin.`)}
-                        className="min-h-10 shrink-0 rounded-lg border border-line-strong px-3 text-xs font-bold text-ink transition-colors hover:bg-raised"
+                        className="min-h-11 sm:min-h-10 shrink-0 rounded-lg border border-line-strong px-3 text-xs font-bold text-ink transition-colors hover:bg-raised"
                       >
                         Salin
                       </button>
@@ -592,7 +592,7 @@ export default function Checkout() {
               <div className="mt-5 border-t border-line pt-4">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-sm font-semibold text-white">Bukti pembayaran</p>
-                  <span className="rounded bg-raised px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ink-secondary">
+                  <span className="rounded bg-raised px-2 py-0.5 text-3xs font-bold uppercase tracking-wide text-ink-secondary">
                     Wajib
                   </span>
                 </div>
@@ -627,14 +627,14 @@ export default function Checkout() {
                     <button
                       type="button"
                       onClick={() => proofInputRef.current?.click()}
-                      className="min-h-9 shrink-0 rounded-lg border border-line-strong px-2.5 text-xs font-bold text-ink transition-colors hover:bg-raised"
+                      className="min-h-11 sm:min-h-9 shrink-0 rounded-lg border border-line-strong px-2.5 text-xs font-bold text-ink transition-colors hover:bg-raised"
                     >
                       Ganti
                     </button>
                     <button
                       type="button"
                       onClick={clearProof}
-                      className="flex min-h-9 min-w-9 shrink-0 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-raised hover:text-ink"
+                      className="flex min-h-11 sm:min-h-9 min-w-11 sm:min-w-9 shrink-0 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-raised hover:text-ink"
                       aria-label="Hapus bukti pembayaran"
                     >
                       <X className="h-4 w-4" aria-hidden="true" />
@@ -686,7 +686,7 @@ export default function Checkout() {
           )}
         </div>
 
-        <div className="lg:col-span-1">
+        <div className="md:col-span-1">
           <OrderSummary
             lines={lines}
             summary={summary}

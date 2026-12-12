@@ -49,10 +49,10 @@ export default function AuthLayout() {
   };
 
   return (
-    <div className="min-h-dvh lg:h-svh w-full flex flex-col lg:flex-row font-sans bg-zinc-950 text-white antialiased selection:bg-white selection:text-black">
+    <div className="flex min-h-dvh w-full flex-col bg-zinc-950 font-sans text-white antialiased selection:bg-white selection:text-black lg:flex-row">
       
       {/* KIRI: Panel Slideshow (lg: 55%, h-full) atau BANNER (mobile/tablet) */}
-      <section className="relative w-full lg:w-[55%] h-56 lg:h-full flex flex-col justify-between p-6 sm:p-10 text-white overflow-hidden shrink-0">
+      <section className="relative flex h-40 w-full shrink-0 flex-col justify-between overflow-hidden p-6 text-white sm:h-48 sm:p-10 lg:sticky lg:top-0 lg:h-svh lg:w-[52%] xl:w-[55%]">
         <AuthSlideshow 
           currentIndex={currentIndex} 
           prefersReducedMotion={prefersReducedMotion} 
@@ -87,7 +87,7 @@ export default function AuthLayout() {
                   key={idx}
                   aria-label={`Tampilkan foto ke-${idx + 1}`}
                   aria-current={currentIndex === idx ? "true" : "false"}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                  className={`h-1.5 rounded-full transition-all duration-300 after:absolute after:-inset-y-3 after:inset-x-0 after:content-[''] ${
                     currentIndex === idx ? 'w-10 bg-white' : 'w-6 bg-white/40 hover:bg-white/70'
                   }`} 
                   onClick={() => handleIndicatorClick(idx)}
@@ -100,21 +100,21 @@ export default function AuthLayout() {
       </section>
 
       {/* KANAN: Panel Form (overflow-y-auto, full width di mobile, sisa ruang di lg) */}
-      <section className="flex-1 bg-zinc-900 overflow-y-auto w-full lg:w-[45%] flex flex-col relative z-20">
+      <section className="relative z-20 flex w-full flex-1 flex-col bg-zinc-900 lg:w-[48%] xl:w-[45%]">
         {/* Logo Rental Karsa di pojok kanan atas area login/daftar */}
         <div className="w-full flex justify-end p-6 sm:p-8 lg:p-10 shrink-0">
           <Link aria-label="Beranda Rental Karsa" className="group inline-block" to="/">
             <img 
               src="/images/logo/rental-karsa-logo.png" 
               alt="Rental Karsa Logo" 
-              className="h-12 sm:h-14 lg:h-16 w-auto transition-transform group-hover:scale-105"
+              className="h-10 w-auto transition-transform group-hover:scale-105 sm:h-14 lg:h-16"
             />
           </Link>
         </div>
 
-        <div className="flex-1 flex items-center justify-center min-h-min p-6 sm:p-12 lg:p-16 pt-0 sm:pt-0 lg:pt-0">
+        <div className="flex flex-1 items-center justify-center min-h-min scroll-pb-10 p-6 pt-0 sm:p-12 sm:pt-0 lg:p-10 lg:pt-0 xl:p-16 xl:pt-0">
           {/* Container wrapper untuk membatasi lebar form ke ~480px */}
-          <div className="w-full max-w-120 mx-auto py-4">
+          <div className="mx-auto w-full max-w-120 py-4 pb-10">
             <Outlet />
           </div>
         </div>

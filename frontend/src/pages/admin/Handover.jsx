@@ -119,7 +119,7 @@ export default function Handover() {
             { label: "Nilai Transaksi Antrean", value: formatRupiah(summary.nilai) },
           ].map((s) => (
             <Card key={s.label} className="p-5">
-              <p className="text-[13px] text-ink-muted">{s.label}</p>
+              <p className="text-sm text-ink-muted">{s.label}</p>
               <p className="text-2xl font-bold text-ink mt-1 tnum">{s.value}</p>
             </Card>
           ))}
@@ -154,16 +154,16 @@ export default function Handover() {
               <Card key={rental.id} className="p-0 overflow-hidden">
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-line px-4 py-3.5">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 min-w-0">
-                    <span className="font-mono text-[13px] font-semibold text-ink tnum">
+                    <span className="font-mono text-sm font-semibold text-ink tnum">
                       {rental.booking_code || `#${rental.id}`}
                     </span>
-                    <span className="text-[13px] text-ink-secondary truncate">
+                    <span className="text-sm text-ink-secondary truncate">
                       {rental.user?.name ||
                         rental.user?.email ||
                         `User #${rental.user_id}`}
                     </span>
                     <StatusBadge kind="rental" status="approved" size="md" />
-                    <span className="text-[12px] text-ink-muted tnum">
+                    <span className="text-xs text-ink-muted tnum">
                       {formatTanggalRange(period.start, period.end)}
                     </span>
                     {period.start && period.start < todayISO() && (
@@ -199,14 +199,14 @@ export default function Handover() {
                         />
                       </div>
                       <div className="px-4 py-3 border-t border-line">
-                        <p className="text-[13px] font-semibold text-ink truncate">
+                        <p className="text-sm font-semibold text-ink truncate">
                           {item.vehicle?.name || `Unit #${item.vehicle_id}`}
                         </p>
                         <div className="flex items-center justify-between gap-2 mt-1">
-                          <span className="text-[11px] text-ink-muted font-mono tnum">
+                          <span className="text-2xs text-ink-muted font-mono tnum">
                             {item.vehicle?.license_plate || "-"}
                           </span>
-                          <span className="text-[11px] text-ink-muted tnum">
+                          <span className="text-2xs text-ink-muted tnum">
                             {formatTanggalRange(item.start_date, item.end_date)}
                           </span>
                         </div>

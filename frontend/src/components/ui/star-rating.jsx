@@ -9,8 +9,8 @@ const STAR_SIZES = {
 };
 
 const VALUE_SIZES = {
-  xs: "text-[10px]",
-  sm: "text-[11px]",
+  xs: "text-3xs",
+  sm: "text-2xs",
   md: "text-xs",
   lg: "text-sm",
 };
@@ -106,7 +106,7 @@ function StarRating({
       )}
 
       {count != null && (
-        <span className="text-[11px] leading-none text-ink-muted tnum">
+        <span className="text-2xs leading-none text-ink-muted tnum">
           ({count})
         </span>
       )}

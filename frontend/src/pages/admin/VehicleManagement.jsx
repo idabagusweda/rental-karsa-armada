@@ -197,7 +197,7 @@ function VehicleModal({ isOpen, onClose, vehicle, categories, onSuccess }) {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="category"
@@ -240,7 +240,7 @@ function VehicleModal({ isOpen, onClose, vehicle, categories, onSuccess }) {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="daily-rate"
@@ -277,7 +277,7 @@ function VehicleModal({ isOpen, onClose, vehicle, categories, onSuccess }) {
                   <option value="available">Tersedia (Available)</option>
                   <option value="maintenance">Maintenance</option>
                 </select>
-                <p className="text-[10px] text-ink-muted mt-1">
+                <p className="text-3xs text-ink-muted mt-1">
                   Status Disewa diatur otomatis oleh sistem serah terima.
                 </p>
               </div>
@@ -487,9 +487,9 @@ function CategoryManageModal({ isOpen, onClose, onSuccess }) {
                 ? `Edit Kategori: ${editingCat.name}`
                 : "+ Tambah Kategori Baru"}
             </h3>
-            <div className="grid grid-cols-2 gap-3 mb-3">
+            <div className="mb-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className="block text-[11px] font-semibold text-ink-muted uppercase mb-1">
+                <label className="block text-2xs font-semibold text-ink-muted uppercase mb-1">
                   Nama Kategori
                 </label>
                 <input
@@ -502,7 +502,7 @@ function CategoryManageModal({ isOpen, onClose, onSuccess }) {
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-ink-muted uppercase mb-1">
+                <label className="block text-2xs font-semibold text-ink-muted uppercase mb-1">
                   Slug URL
                 </label>
                 <input
@@ -516,7 +516,7 @@ function CategoryManageModal({ isOpen, onClose, onSuccess }) {
               </div>
             </div>
             <div className="mb-3">
-              <label className="block text-[11px] font-semibold text-ink-muted uppercase mb-1">
+              <label className="block text-2xs font-semibold text-ink-muted uppercase mb-1">
                 Deskripsi (Opsional)
               </label>
               <input
@@ -863,7 +863,7 @@ export default function VehicleManagement() {
                 <TabsTrigger key={key} value={key} className="gap-1.5">
                   {key === "all" ? "Semua" : getStatusLabel("vehicle", key)}
                   <span
-                    className={`min-w-5 rounded-full border px-1.5 text-center text-[11px] font-semibold tnum ${
+                    className={`min-w-5 rounded-full border px-1.5 text-center text-2xs font-semibold tnum ${
                       filterStatus === key
                         ? "border-line-strong text-ink"
                         : "border-line text-ink-muted"
@@ -878,7 +878,7 @@ export default function VehicleManagement() {
         </div>
 
 
-            <Table className="min-w-[860px]">
+            <Table className="min-w-[52rem]">
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
                   <TableHead className="pl-4">Unit Kendaraan</TableHead>
@@ -919,21 +919,21 @@ export default function VehicleManagement() {
                             >
                               {vehicle.name}
                             </p>
-                            <p className="text-[11px] text-ink-muted font-mono tnum">
+                            <p className="text-2xs text-ink-muted font-mono tnum">
                               #{vehicle.id}
                             </p>
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell className="text-[13px] text-ink-secondary">
+                      <TableCell className="text-sm text-ink-secondary">
                         {vehicle.category_name || vehicle.category?.name || "-"}
                       </TableCell>
                       <TableCell>
-                        <span className="font-mono text-[13px] font-semibold text-ink tnum">
+                        <span className="font-mono text-sm font-semibold text-ink tnum">
                           {vehicle.license_plate || "-"}
                         </span>
                       </TableCell>
-                      <TableCell className="text-right text-[13px] font-semibold text-ink tnum whitespace-nowrap">
+                      <TableCell className="text-right text-sm font-semibold text-ink tnum whitespace-nowrap">
                         {formatRupiah(vehicle.daily_rate || 0)}
                       </TableCell>
                       <TableCell>
@@ -981,7 +981,7 @@ export default function VehicleManagement() {
                 <p className="text-sm font-semibold text-ink-secondary">
                   Tidak ada unit yang cocok
                 </p>
-                <p className="text-[13px] text-ink-muted mt-1">
+                <p className="text-sm text-ink-muted mt-1">
                   Ubah kata kunci pencarian atau pilih filter status dan
                   kategori lain.
                 </p>
@@ -1002,7 +1002,7 @@ export default function VehicleManagement() {
 
             {!loading && filteredVehicles.length > 0 && (
               <div className="flex flex-col items-center justify-between gap-3 border-t border-line px-4 py-3 sm:flex-row">
-                <p className="text-[12px] text-ink-muted tnum">
+                <p className="text-xs text-ink-muted tnum">
                   Menampilkan {(safePage - 1) * PAGE_SIZE + 1}–
                   {Math.min(safePage * PAGE_SIZE, filteredVehicles.length)} dari{" "}
                   {filteredVehicles.length} unit
