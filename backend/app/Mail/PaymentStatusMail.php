@@ -25,8 +25,7 @@ class PaymentStatusMail extends Mailable implements ShouldQueue
         public ?string $rejectionReason = null,
         public ?string $paymentDate = null,
         public string $subjectLine = 'Pembaruan pembayaran Rental Karsa',
-    ) {
-    }
+    ) {}
 
     public function envelope(): Envelope
     {

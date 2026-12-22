@@ -99,7 +99,7 @@ class RentalService
                         ? $addonsById->get((int) $addonId)
                         : $addonsByName->get(mb_strtolower($addonName));
 
-                    if (!$masterAddon) {
+                    if (! $masterAddon) {
                         $identifier = $addonId !== null && $addonId !== ''
                             ? "ID {$addonId}"
                             : "nama \"{$addonName}\"";
@@ -206,7 +206,7 @@ class RentalService
             if ($rental->user_id !== $user->id) {
                 throw ValidationException::withMessages([
                     'rental_id' => [
-                        'Rental tidak ditemukan atau bukan milik user yang sedang login.'
+                        'Rental tidak ditemukan atau bukan milik user yang sedang login.',
                     ],
                 ]);
             }
@@ -214,7 +214,7 @@ class RentalService
             if ($rental->status !== 'pending') {
                 throw ValidationException::withMessages([
                     'rental_id' => [
-                        'Rental hanya dapat dibatalkan saat status masih pending.'
+                        'Rental hanya dapat dibatalkan saat status masih pending.',
                     ],
                 ]);
             }
@@ -237,13 +237,14 @@ class RentalService
             ]);
         });
     }
+
     /**
      * Generate a unique booking code.
      */
     private function generateBookingCode(): string
     {
         do {
-            $code = 'RNT-' . now()->format('Ymd') . '-' . strtoupper(Str::random(6));
+            $code = 'RNT-'.now()->format('Ymd').'-'.strtoupper(Str::random(6));
         } while (Rental::where('booking_code', $code)->exists());
 
         return $code;

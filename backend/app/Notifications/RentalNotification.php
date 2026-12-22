@@ -15,8 +15,7 @@ class RentalNotification extends Notification
         public string $message,
         public ?string $actionUrl = null,
         public array $metadata = [],
-    ) {
-    }
+    ) {}
 
     /**
      * Simpan notifikasi ke database.

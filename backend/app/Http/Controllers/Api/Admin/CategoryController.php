@@ -39,11 +39,12 @@ class CategoryController extends Controller
         // Tolak (422) jika kategori masih punya kendaraan
         if ($category->vehicles()->count() > 0) {
             return response()->json([
-                'message' => 'Kategori tidak dapat dihapus karena masih memiliki kendaraan terkait.'
+                'message' => 'Kategori tidak dapat dihapus karena masih memiliki kendaraan terkait.',
             ], 422);
         }
 
         $category->delete();
+
         return response()->json(['message' => 'Kategori berhasil dihapus.']);
     }
 }

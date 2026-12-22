@@ -8,14 +8,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Payment extends Model
 {
     protected $fillable = [
-    'rental_id',
-    'payment_type',
-    'payment_method',
-    'amount',
-    'payment_proof',
-    'rejection_reason',
-    'status',
-    'verified_by',
+        'rental_id',
+        'payment_type',
+        'payment_method',
+        'amount',
+        'payment_proof',
+        'rejection_reason',
+        'status',
+        'verified_by',
     ];
 
     protected function casts(): array

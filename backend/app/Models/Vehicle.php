@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Vehicle extends Model
 {
     use SoftDeletes;
+
     protected $fillable = [
         'category_id',
         'name',
@@ -32,12 +33,12 @@ class Vehicle extends Model
     }
 
     public function rentalItems(): HasMany
-{
-    return $this->hasMany(RentalItem::class);
-}
+    {
+        return $this->hasMany(RentalItem::class);
+    }
 
-public function reviews(): HasMany
-{
-    return $this->hasMany(Review::class);
-}
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
 }

@@ -6,8 +6,8 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use RuntimeException;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 class UserSeeder extends Seeder
 {

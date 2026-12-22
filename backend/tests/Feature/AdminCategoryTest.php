@@ -13,6 +13,7 @@ class AdminCategoryTest extends TestCase
     use RefreshDatabase;
 
     protected $admin;
+
     protected $customer;
 
     protected function setUp(): void
@@ -26,7 +27,7 @@ class AdminCategoryTest extends TestCase
     {
         $response = $this->actingAs($this->customer, 'sanctum')->postJson('/api/admin/categories', [
             'name' => 'Test',
-            'slug' => 'test'
+            'slug' => 'test',
         ]);
 
         $response->assertStatus(403);
@@ -37,11 +38,11 @@ class AdminCategoryTest extends TestCase
         $response = $this->actingAs($this->admin, 'sanctum')->postJson('/api/admin/categories', [
             'name' => 'Mobil Listrik',
             'slug' => 'mobil-listrik',
-            'description' => 'Kategori khusus mobil listrik'
+            'description' => 'Kategori khusus mobil listrik',
         ]);
 
         $response->assertStatus(201)
-                 ->assertJsonPath('category.name', 'Mobil Listrik');
+            ->assertJsonPath('category.name', 'Mobil Listrik');
 
         $this->assertDatabaseHas('categories', ['slug' => 'mobil-listrik']);
     }
@@ -50,11 +51,11 @@ class AdminCategoryTest extends TestCase
     {
         $response = $this->actingAs($this->admin, 'sanctum')->postJson('/api/admin/categories', [
             'name' => '',
-            'slug' => ''
+            'slug' => '',
         ]);
 
         $response->assertStatus(422)
-                 ->assertJsonValidationErrors(['name', 'slug']);
+            ->assertJsonValidationErrors(['name', 'slug']);
     }
 
     public function test_admin_cannot_delete_category_with_vehicles()
@@ -65,10 +66,10 @@ class AdminCategoryTest extends TestCase
             'name' => 'Pajero',
             'license_plate' => 'B 1234 CD',
             'daily_rate' => 500000,
-            'status' => 'available'
+            'status' => 'available',
         ]);
 
-        $response = $this->actingAs($this->admin, 'sanctum')->deleteJson('/api/admin/categories/' . $category->id);
+        $response = $this->actingAs($this->admin, 'sanctum')->deleteJson('/api/admin/categories/'.$category->id);
 
         $response->assertStatus(422);
     }
@@ -77,7 +78,7 @@ class AdminCategoryTest extends TestCase
     {
         $category = Category::create(['name' => 'Sedan', 'slug' => 'sedan']);
 
-        $response = $this->actingAs($this->admin, 'sanctum')->deleteJson('/api/admin/categories/' . $category->id);
+        $response = $this->actingAs($this->admin, 'sanctum')->deleteJson('/api/admin/categories/'.$category->id);
 
         $response->assertStatus(200);
         $this->assertDatabaseMissing('categories', ['id' => $category->id]);

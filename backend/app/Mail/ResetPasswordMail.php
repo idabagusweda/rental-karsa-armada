@@ -21,8 +21,7 @@ class ResetPasswordMail extends Mailable implements ShouldQueue
         public string $customerName,
         public string $resetUrl,
         public int $expiresInMinutes = 60,
-    ) {
-    }
+    ) {}
 
     public function envelope(): Envelope
     {

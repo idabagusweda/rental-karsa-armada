@@ -44,9 +44,9 @@ class RentalItem extends Model
     }
 
     public function returns(): HasMany
-{
-    return $this->hasMany(ReturnModel::class);
-}
+    {
+        return $this->hasMany(ReturnModel::class);
+    }
 
     public function review()
     {

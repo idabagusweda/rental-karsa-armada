@@ -19,12 +19,12 @@ class ReviewResource extends JsonResource
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
             'user' => $this->whenLoaded('user', fn () => [
-                'id'   => $this->user->id,
+                'id' => $this->user->id,
                 'name' => $this->user->name,
             ]),
             'vehicle' => $this->whenLoaded('vehicle', fn () => [
-                'id'            => $this->vehicle->id,
-                'name'          => $this->vehicle->name,
+                'id' => $this->vehicle->id,
+                'name' => $this->vehicle->name,
                 'category_name' => $this->vehicle->relationLoaded('category') && $this->vehicle->category
                     ? $this->vehicle->category->name
                     : null,
