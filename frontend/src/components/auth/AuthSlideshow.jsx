@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React from 'react';
 
 const images = [
   { png: '/images/hero/hero-1.png', jpg: '/images/hero/hero-1.jpg' },
@@ -7,7 +7,7 @@ const images = [
   { png: '/images/hero/hero-4.png', jpg: '/images/hero/hero-4.jpg' },
 ];
 
-export default function AuthSlideshow({ currentIndex, onIndexChange, prefersReducedMotion }) {
+export default function AuthSlideshow({ currentIndex, prefersReducedMotion }) {
   return (
     <div className="absolute inset-0 z-0 bg-black overflow-hidden">
       {images.map(({ png, jpg }, idx) => {

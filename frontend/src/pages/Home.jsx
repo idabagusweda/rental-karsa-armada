@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getCategories, getVehicles } from '../api/vehicleService'
-import VehicleCard from '../components/VehicleCard'
 import HeroSlider from '../components/HeroSlider'
 import RentalSteps from '../components/RentalSteps'
 import ReviewsSection from '../components/ReviewsSection'
@@ -58,14 +57,6 @@ function Home() {
       .filter(v => v.name.toLowerCase().includes(query))
       .slice(0, 5)
   }, [searchQuery, vehicles])
-
-  // 4 kendaraan tersedia dengan rating tertinggi
-  const featuredVehicles = useMemo(() => {
-    return [...vehicles]
-      .filter(v => v.status === 'available' && (v.average_rating || 0) > 0)
-      .sort((a, b) => (b.average_rating || 0) - (a.average_rating || 0))
-      .slice(0, 4)
-  }, [vehicles])
 
   // Ambil kendaraan pertama per kategori untuk gambar representative
   const categoryVehicles = useMemo(() => {
@@ -255,36 +246,6 @@ function Home() {
       </section>
       
       
-      {/* 3. Armada Terpopuler
-      <section className="py-16 bg-[#FAFAFC]" data-purpose="trend-vehicles">
-        <div className="container-page">
-          <div className="flex items-center justify-between mb-10">
-            <div>
-              <h2 className="text-h2 font-extrabold tracking-tight text-white">Armada Terpopuler</h2>
-            </div>
-            <Link to="/vehicles" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black text-sm font-semibold hover:bg-zinc-200 shadow-sm transition-colors shadow-sm">
-              <span>Jelajahi Armada</span>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-              </svg>
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {loading ? (
-              [...Array(4)].map((_, i) => (
-                <div key={i} className="animate-pulse bg-white border border-gray-200 h-[400px] rounded-3xl"></div>
-              ))
-            ) : (
-              featuredVehicles.map(v => (
-                <VehicleCard key={v.id} vehicle={v} />
-              ))
-            )}
-          </div>
-        </div>
-      </section>
-      */}
-
       {/* 5. Booking Steps Section */}
       <RentalSteps />
 

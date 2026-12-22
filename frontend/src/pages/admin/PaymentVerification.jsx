@@ -49,31 +49,6 @@ const paymentTypeLabels = {
   fine: "Denda",
 };
 
-function ProofThumb({ src, alt }) {
-  const [failed, setFailed] = useState(false);
-
-  if (!src || failed) {
-    return (
-      <span
-        className="flex h-full w-full items-center justify-center text-ink-muted"
-        title="Bukti tidak tersedia"
-        aria-label="Bukti tidak tersedia"
-      >
-        <ImageOff className="h-4 w-4" />
-      </span>
-    );
-  }
-
-  return (
-    <img
-      src={src}
-      alt={alt}
-      className="h-full w-full object-cover"
-      onError={() => setFailed(true)}
-    />
-  );
-}
-
 function ProofThumbRow({ paymentId, alt }) {
   const { url, loading, error } = useProofBlobUrl(paymentId, true);
 

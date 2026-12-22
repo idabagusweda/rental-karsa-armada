@@ -172,7 +172,7 @@ export default function NotificationDropdown() {
         prev.map((n) => (n.id === id ? { ...n, read_at: new Date().toISOString() } : n))
       )
       setUnreadCount((prev) => Math.max(0, prev - 1))
-    } catch (err) {
+    } catch {
       // F-15: beri tahu user jika aksi gagal (bukan silent)
       toast.error('Gagal menandai notifikasi sebagai dibaca.')
     }
@@ -187,7 +187,7 @@ export default function NotificationDropdown() {
         prev.map((n) => ({ ...n, read_at: n.read_at || new Date().toISOString() }))
       )
       setUnreadCount(0)
-    } catch (err) {
+    } catch {
       // F-15: beri tahu user jika aksi gagal (bukan silent)
       toast.error('Gagal menandai semua notifikasi sebagai dibaca. Silakan coba lagi.')
     } finally {
@@ -206,7 +206,7 @@ export default function NotificationDropdown() {
         }
         return prev.filter((n) => n.id !== id)
       })
-    } catch (err) {
+    } catch {
       // F-15: beri tahu user jika aksi gagal (bukan silent)
       toast.error('Gagal menghapus notifikasi. Silakan coba lagi.')
     }
@@ -225,7 +225,7 @@ export default function NotificationDropdown() {
       setNotifications([])
       setUnreadCount(0)
       setDeleteAllConfirmOpen(false)
-    } catch (err) {
+    } catch {
       // F-15: beri tahu user jika aksi gagal (bukan silent)
       toast.error('Gagal menghapus semua notifikasi. Silakan coba lagi.')
       setDeleteAllConfirmOpen(false)
