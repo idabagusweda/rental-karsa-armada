@@ -21,6 +21,7 @@
   <img alt="Laravel" src="https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white" />
   <img alt="PHP" src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" />
   <img alt="MySQL" src="https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white" />
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-green.svg" />
 </p>
 
 ---
@@ -250,11 +251,15 @@ Build output is in `frontend/dist/`. Check frontend linting with `npm run lint` 
 
 ## Contributing
 
-1. Create a feature or fix branch, for example `feat/vehicle-filter` or `fix/checkout-validation`.
-2. Make changes and run relevant tests/builds.
-3. Open a Pull Request to `main` branch with summary and verification results.
+Contributions are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the commit convention and the checks every pull request must pass. Do not commit `.env`, tokens, passwords, or service credentials.
 
-Do not commit `.env`, tokens, passwords, or service credentials. Update API/README documentation when configuration or application behavior changes.
+## Security
+
+See [SECURITY.md](./SECURITY.md) for reporting vulnerabilities privately. Known trade-off: the frontend stores the Sanctum API token in `localStorage`, which is readable by any script on the page; keep a strict CSP on the frontend host. A migration to `httpOnly` cookies with CSRF protection is a welcome contribution.
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE).
 
 ---
 

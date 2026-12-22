@@ -23,6 +23,7 @@ Desktop.ini
 
 # Reference files (not part of application)
 README-Reference.md
+AUDIT_*.md
 
 # Test and build output
 frontend/coverage/
