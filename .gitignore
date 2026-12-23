@@ -29,3 +29,6 @@ AUDIT_*.md
 frontend/coverage/
 frontend/dist/
 backend/coverage.xml
+
+# Deployment plan (working file, not for the repository)
+vercel-deployment-plan.md
