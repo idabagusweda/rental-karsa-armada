@@ -5,7 +5,10 @@ namespace App\Providers;
 use App\Mail\ResetPasswordMail;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Connection;
+use Illuminate\Database\Connectors\PostgresConnector;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -27,6 +30,48 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureRateLimiting();
         $this->configurePasswordReset();
+        $this->configureDatabaseConnector();
+    }
+
+    /**
+     * Neon requires either libpq >= 14 (SNI) or an explicit endpoint ID in the
+     * connection options. The Vercel PHP runtime ships libpq 13, so append
+     * options='endpoint=<host-prefix>' to every pgsql DSN when a Neon host is
+     * detected. No-op for local MySQL/other drivers.
+     */
+    private function configureDatabaseConnector(): void
+    {
+        DB::extend('pgsql', function ($config, $name) {
+            $host = $config['host'] ?? '';
+            if (str_contains($host, 'neon.tech')) {
+                $endpoint = explode('.', $host)[0];
+                $config['server_options_dsntail'] = "options='endpoint={$endpoint}'";
+            }
+
+            $connector = new class extends PostgresConnector
+            {
+                public function connect(array $config)
+                {
+                    $connection = parent::connect($config);
+
+                    return $connection;
+                }
+
+                protected function getDsn(array $config)
+                {
+                    $dsn = parent::getDsn($config);
+                    if (! empty($config['server_options_dsntail'])) {
+                        $dsn .= ';'.$config['server_options_dsntail'];
+                    }
+
+                    return $dsn;
+                }
+            };
+
+            $connection = $connector->connect($config);
+
+            return new Connection($connection, $config['database'] ?? '', $config['prefix'] ?? '', $config);
+        });
     }
 
     /**
