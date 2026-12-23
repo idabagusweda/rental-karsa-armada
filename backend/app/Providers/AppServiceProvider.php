@@ -5,11 +5,11 @@ namespace App\Providers;
 use App\Mail\ResetPasswordMail;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
-use Illuminate\Database\Connectors\PostgresConnector;
 use Illuminate\Database\Connection;
+use Illuminate\Database\Connectors\PostgresConnector;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 

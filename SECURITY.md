@@ -13,7 +13,7 @@ Security fixes are applied to the latest version on `main`. There are no long-te
 
 Do **not** open a public GitHub issue for security vulnerabilities.
 
-Report privately to: **astawa.2505551123@student.unud.edu**
+Report privately to: **astawa.2505551123@student.unud.ac.id**
 
 Include:
 
