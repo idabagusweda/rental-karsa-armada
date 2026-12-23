@@ -11,6 +11,8 @@
 <p align="center">
   <a href="https://github.com/idabagusweda/rental-karsa-armada">GitHub Repository</a>
   &nbsp;·&nbsp;
+  <a href="https://rentalkarsa.my.id">Live Preview</a>
+  &nbsp;·&nbsp;
   <a href="./docs/API.md">API Documentation</a>
 </p>
 
@@ -31,6 +33,19 @@
 Rental Karsa is a vehicle rental application with a monorepo architecture and a React frontend that communicates with a Laravel REST API backend. Customers can search for vehicles, configure dates and add-ons, create a single transaction for multiple units, submit payments, download invoices, and view notifications. Admins manage vehicles, categories, add-ons, payments, handovers, and returns.
 
 Checkout and payment calculations are performed and validated server-side. Laravel Sanctum protects user endpoints; admin middleware restricts management endpoints.
+
+## Live Preview
+
+- **Frontend:** [https://rentalkarsa.my.id](https://rentalkarsa.my.id)
+- **Backend API:** [https://api.rentalkarsa.my.id](https://api.rentalkarsa.my.id) (example: [`/api/vehicles`](https://api.rentalkarsa.my.id/api/vehicles))
+
+The preview runs on Vercel (frontend and API) with a Neon PostgreSQL database. Serverless limitations that apply to the preview:
+
+- Payment proof uploads are ephemeral: files stored on the serverless filesystem disappear after a short time. Persistent storage requires an object storage service.
+- Email queue is not processed: payment status emails accumulate in the `jobs` table instead of being delivered. Configure SMTP and run a queue worker on a persistent host for real delivery.
+- First request after idle may take a few seconds (cold start + database autosuspend).
+
+Demo accounts from the local seeder exist on the preview database, but passwords have been changed for the public deployment. Use local setup (below) to try the full flow with documented demo credentials.
 
 ## Features
 
@@ -59,11 +74,12 @@ Checkout and payment calculations are performed and validated server-side. Larav
 | UI and styling | Tailwind CSS 4, Radix UI, Lucide React |
 | Routing and HTTP | React Router 7, Axios |
 | Backend API | Laravel 13, PHP 8.3+, Laravel Sanctum |
-| Database | MySQL 8 for Docker; SQLite or MySQL for manual development |
+| Database | MySQL 8 for Docker; SQLite or MySQL for local development; PostgreSQL (Neon) for the hosted preview |
 | OAuth | Laravel Socialite, optional Google OAuth |
 | Invoice | barryvdh/laravel-dompdf |
 | Email | Laravel Mail and queue; local mailer writes to log |
 | Container | Docker Compose |
+| Deployment | Vercel (frontend + API, serverless), Neon PostgreSQL |
 
 ## Getting Started
 
@@ -165,6 +181,10 @@ Start from `backend/.env.example`. `APP_KEY` needs to be generated with `php art
 | `DB_CONNECTION` | `sqlite` for default manual setup; Compose injects `mysql`. |
 | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | MySQL connection when used. |
 | `FRONTEND_URL` | Frontend origin for OAuth redirect, default `http://localhost:5173`. |
+| `DB_URL` | Full database URL; used for PostgreSQL/Neon (hosted preview). Overrides the individual `DB_*` values when set. |
+| `CORS_ALLOWED_ORIGINS` | Comma-separated origins allowed by the API CORS; defaults to `FRONTEND_URL`. |
+| `SANCTUM_EXPIRATION_MINUTES` | Token lifetime in minutes; empty uses Sanctum default. |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Initial admin credentials for the production seeder; the local seeder uses the demo accounts below. |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | Google OAuth credentials; optional. Default callback `${APP_URL}/auth/google/callback`. |
 | `MAIL_MAILER` | Default `log`; local emails go to log, not inbox. Configure SMTP for real delivery. |
 
@@ -184,6 +204,8 @@ In Docker, run `docker compose exec backend php artisan queue:work`.
 | --- | --- |
 | `VITE_API_URL` | Backend API origin URL, default `http://localhost:8000`. |
 | `VITE_USE_MOCK` | Provided in environment template; mock feature not yet used by application. |
+| `VITE_BANK_1_BANK`, `VITE_BANK_1_NUMBER`, `VITE_BANK_1_HOLDER` | Transfer destination shown at checkout; empty hides the transfer option. Up to 4 accounts (`VITE_BANK_2_*` ... `VITE_BANK_4_*`). |
+| `VITE_QRIS_IMAGE_URL` | QRIS image URL shown at checkout; empty hides the QRIS option. |
 
 > `VITE_` variables are included in the browser bundle. Do not store secrets in frontend environment. Do not commit `.env` files.
 
@@ -247,7 +269,9 @@ cd frontend
 npm run build
 ```
 
-Build output is in `frontend/dist/`. Check frontend linting with `npm run lint` from the `frontend/` folder. Production deployment requires hosting configuration for frontend, backend, database, public storage, email/queue, API URL, and OAuth if used; this repository does not specify a live demo.
+Build output is in `frontend/dist/`. Check frontend linting with `npm run lint` from the `frontend/` folder.
+
+Production deployment runs on Vercel (frontend and API as separate projects) with a Neon PostgreSQL database; see the [Live Preview](#live-preview) section. Local production-like testing requires hosting configuration for frontend, backend, database, public storage, email/queue, API URL, and OAuth if used.
 
 ## Contributing
 
